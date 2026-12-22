@@ -60,4 +60,14 @@ for n in ('typos-km','typos-th','edits-km','edits-lo','edits-my','edits-th'):
         G['1 up to 5 letters' if len(y)<=5 else '2 6 to 10 letters' if len(y)<=10 else '3 over 10 letters'].append(i)
         G['4 one sound' if i in same else '5 letter missing' if len(x)==len(y)-1 and lev(x,y)==1 else '6 letter too many' if len(x)==len(y)+1 and lev(x,y)==1 else '7 one wrong letter' if lev(x,y)==1 else '8 more than one change'].append(i)
     for g in sorted(G): P(f'| {L[l]} {b} | {g[2:]} | {len(G[g])} | '+' | '.join(f'{100*np.mean([D[n][h][i][0] for i in G[g]]):.0f}' for h in ('RSE','NRSE','N'))+' |')
+P('\n## Long passages with windows\n\nBest 32-letter window for searches of up to 16 letters. Settings chosen on Thai.\n'); P('| Set | Searches | Full method | 2-letter pieces | 3-letter pieces | Full method against 2-letter pieces, found |'); P('|---|---|---|---|---|---|')
+def win(f):
+    R={}
+    if os.path.exists(f):
+        for x in open(f,encoding='utf8',errors='replace'):
+            if x[:2]=='Q\t' and 'fit' in x: p=x.rstrip('\n').split('\t'); R[p[4]]=(float(p[5]),float(p[6]),float(p[7]))
+    return R
+for l in ('km','lo','my','shn'):
+    W={'a':win(f'out/paper/windows-{l}.err'),'b':win(f'out/paper/windowsplain-{l}.err'),'c':win(f'out/paper/windowsthree-editpages-{l}.err')}; ids=list(W['a'])
+    if ids: P(f'| {L[l]} | {len(ids)} | '+' | '.join(f'{cell(W,h,ids,0)} / {cell(W,h,ids,1)}' if W[h] else 'not run' for h in 'abc')+f" | {diff(W,'a','b',ids)} |")
 open('results/paper.md','w',encoding='utf8').write('\n'.join(out)+'\n'); print('\n'.join(out))
