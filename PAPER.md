@@ -8,7 +8,7 @@ Khmer, Thai, Lao, Burmese and Shan are written without spaces between words. Sea
 letter can change the split. We measure how often a misspelled search still finds its target, on 1,201 misspellings from Khmer search sessions and Thai tweets, 4,423 typos
 corrected by Wikipedia editors in five languages, and up to 60,000 long passages per language. Word splitting with fuzzy matching, a usual typo setting, finds 47% of
 the Khmer and 36% of the Thai misspellings in the first 10 results. Indexing plain 2-letter pieces finds 81% and 56%, and adding the first and last letter, letters one apart, sound rules and
-syllable pairs finds 92% and 72%. This needs no dictionary, but a dictionary does as well where there is one: a simple spell check finds 94% of the Khmer misspellings and puts the
+syllable pairs finds 92% and 72%. This needs no dictionary, but a dictionary does as well where there is one: on a larger list of 41,552 words our method finds 80%, the same as the open-source spellchecker AKARA, and on the smaller one a simple spell check finds 94% of the Khmer misspellings and puts the
 right word first more often (64% against 58%). In long text, scoring the best short window helps every method. With it, our method finds 84 to 92% in four languages and fuzzy matching 51 to 75%, while correcting
 the search first, with a word list that contains the answer, finds as many and puts the right text first more often in three of the four. In six languages with spaces, fuzzy matching is as good or better.
 
@@ -39,7 +39,7 @@ s-grams (Pirkola et al. 2002; Järvelin et al. 2007).
 
 **Khmer.** Van and Kameyama (2014) indexed n-grams of syllables. Buoy et al. (2021) put characters in one order, correct spelling by letters and by sound, and widen the search with
 word embeddings. They name ត and ដ as subscripts, which look the same, as an open problem. Kong et al. (2025) built a full Khmer spellchecker.
-We did not compare with either system. The simple spell check in our tables is our own and much weaker in design.
+We did not compare with either system, only with AKARA, a simpler open-source spellchecker (section 5.1).
 
 **Thai and Burmese.** The LK82 Thai soundex groups letters by sound, and our Thai groups start from it. Nakwijit and Purver (2022) study how Thai misspellings carry meaning.
 
@@ -113,6 +113,22 @@ the rounded tables.
 
 The full method finds 44 points more than fuzzy matching in Khmer (39 to 49) and 36 in Thai (32 to 40). Against 2-letter pieces it is 10 points (7 to 14) and 16 points (13 to 20).
 In Khmer the spell check is as good at finding the word and better at putting it first. The second look closes that gap, but is off by default because it hurts other searches.
+
+**Against a published spellchecker.** [AKARA](https://github.com/Socret360/akara-python) is an open-source Khmer spellchecker that looks up words within two edits in its own dictionary. We ran its steps on
+the same unseen misspellings, and gave every method AKARA's dictionary to search. The 19 misspellings whose right word is not in it are left out.
+
+| Found / first, 428 Khmer misspellings among 41,552 dictionary words | |
+|---|---|
+| ICU + fuzzy | 43 / 14 |
+| 3-letter pieces | 57 / 26 |
+| 2-letter pieces | 66 / 29 |
+| Spell check | 78 / 34 |
+| AKARA | 80 / 32 |
+| **Full method** | **80 / 35** |
+| Full method + second look | 85 / 39 |
+
+The full method and AKARA are level (difference 0, interval -4 to 4). With the second look, which suits dictionaries, our method is 4 points ahead (0 to 8) and puts the right word first 7 points more often (3 to 11). Every method does worse
+here than in the first table, because there are more similar words to choose from. **The 92% above depends on a list of 15,269 titles and words**, and a larger list gives a lower number.
 
 ### 5.2 Typos from Wikipedia
 
@@ -208,7 +224,7 @@ On 4,628 misspelled English web searches every method does well: 100 found for l
 - The sound rules for Thai, Lao and Burmese were learned from half of the Wikipedia redirects, and the choice of parts from the learning halves.
 - The index is larger. On 55,000 Thai passages it is 83 MB against 32 MB for 2-letter pieces, plus 117 MB for the windows.
 - Against 2-letter pieces with the same windows (32 + 50 MB) that is 2.4 times the size, and against 2-letter pieces without windows 6 times.
-- No published Khmer spellchecker was tested. Ours is plain edit distance, so a better one would probably do better.
+- AKARA is the only published Khmer spellchecker tested, and only on single words. The systems of Buoy et al. and Kong et al. use sounds, context and language models, and would probably do better.
 - The same people built the method and the tests. Nobody outside has repeated them yet.
 
 ## 8. Conclusion
@@ -229,6 +245,7 @@ curl -s <history file>.xml.bz2 | bzcat | python3 scripts/edit_typos.py km   # fi
 scripts/paper_runs.sh fresh/edits km                                        # every method on one set
 java -cp "out:$(cat cp.txt)" Pages fresh/editpages km all 32 1:0:0,fit0:1:2  # windows; add plain, three or fuzzy for the others
 java -cp "out:$(cat cp.txt)" Correct fresh/editpages km fresh/edits fresh/corrected   # correct first; then Pages fresh/corrected km ... fuzzy
+python3 scripts/akara.py <folder with AKARA's model.xml and edit_distance.py>  # then Tune, Rerank, Bench and SpellCheck on fresh/dict km
 node scripts/same_sound.mjs && python3 scripts/stats.py                     # results/paper.md
 ```
 

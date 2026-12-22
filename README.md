@@ -49,6 +49,8 @@ windows, and a text counts as much as its best window.
 
 - **When you have a good word list.** Correcting the spelling first finds as many, and puts the right one first more often in Khmer, Lao and Shan. This method is for when you
   don't have one.
+- **Bigger word lists make it harder for everyone.** Among 41,552 dictionary words it finds 80 of 100 Khmer misspellings, the same as the open-source spellchecker
+  [AKARA](https://github.com/Socret360/akara-python).
 - **Languages with spaces.** In Hindi, Bengali, Tamil, Telugu, Nepali and Amharic, ordinary fuzzy search is as good or better.
 - **Slips of the finger.** On typos fixed by Wikipedia editors, the sound rules add nothing.
 - **Unrelated results.** For a typo, 4 to 6 of the 10 results are unrelated. The right one is usually near the top.
