@@ -1,0 +1,4 @@
+names-mnw | -      share 0.00 | misspelt(52) 100.0/90.4 junk 8.5 of 10.0
+names-mnw | RSE    share 0.00 | misspelt(52) 100.0/92.3 junk 8.5 of 10.0
+names-mnw | N      share 0.00 | misspelt(52) 98.1/90.4 junk 8.6 of 10.0
+names-mnw | NRSE   share 0.00 | misspelt(52) 100.0/92.3 junk 8.5 of 10.0

@@ -1,0 +1,4 @@
+typos-km | -      share 0.00 | typo(447) 82.8/49.7 junk 6.3 of 10.0
+typos-km | RSE    share 0.00 | typo(447) 91.7/58.4 junk 6.2 of 10.0
+typos-km | N      share 0.00 | typo(447) 81.4/47.7 junk 6.9 of 10.0
+typos-km | NRSE   share 0.00 | typo(447) 88.6/56.6 junk 6.7 of 10.0

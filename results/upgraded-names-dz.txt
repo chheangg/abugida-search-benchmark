@@ -1,0 +1,4 @@
+names-dz | -      share 0.00 | misspelt(55) 100.0/94.5 junk 8.3 of 10.0
+names-dz | RSE    share 0.00 | misspelt(55) 100.0/94.5 junk 8.3 of 10.0
+names-dz | N      share 0.00 | misspelt(55) 98.2/94.5 junk 8.3 of 10.0
+names-dz | NRSE   share 0.00 | misspelt(55) 98.2/98.2 junk 8.4 of 10.0

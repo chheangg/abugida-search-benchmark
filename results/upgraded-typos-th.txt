@@ -1,0 +1,4 @@
+typos-th | -      share 0.00 | typo(754) 66.0/35.7 junk 5.0 of 10.0
+typos-th | RSE    share 0.00 | typo(754) 72.8/42.2 junk 4.5 of 10.0
+typos-th | N      share 0.00 | typo(754) 55.6/31.6 junk 6.7 of 10.0
+typos-th | NRSE   share 0.00 | typo(754) 66.8/37.1 junk 6.4 of 10.0

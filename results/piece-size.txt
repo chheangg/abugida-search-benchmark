@@ -1,0 +1,72 @@
+typoslearn-km | letters per syllable 2.02, different syllables 2337, information per syllable 8.1 bits
+   syl 1 | typo(470) 67.9/40.2
+   syl 2 | typo(470) 49.6/31.9
+   syl 3 | typo(470) 17.9/16.0
+   syl 12 | typo(470) 69.6/40.2
+   let 1 | typo(470) 60.6/30.6
+   let 2 | typo(470) 79.8/48.9
+   let 3 | typo(470) 69.6/43.6
+   let 23 | typo(470) 77.4/46.8
+tweets-th | letters per syllable 1.59, different syllables 1921, information per syllable 7.5 bits
+   syl 1 | typo(754) 42.2/20.4
+   syl 2 | typo(754) 35.3/18.7
+   syl 3 | typo(754) 17.8/10.3
+   syl 12 | typo(754) 45.8/21.8
+   let 1 | typo(754) 50.7/22.4
+   let 2 | typo(754) 56.6/30.4
+   let 3 | typo(754) 45.2/24.7
+   let 23 | typo(754) 53.3/27.3
+data-km | letters per syllable 2.03, different syllables 2272, information per syllable 8.1 bits
+   syl 1 | misspelt(295) 94.6/72.2 | othername(945) 62.6/36.7 | partial(250) 93.6/99.6
+   syl 2 | misspelt(295) 87.1/63.7 | othername(945) 61.1/35.7 | partial(250) 98.7/99.6
+   syl 3 | misspelt(295) 73.2/51.5 | othername(945) 52.1/30.5 | partial(250) 92.1/99.6
+   syl 12 | misspelt(295) 92.2/67.8 | othername(945) 64.0/37.9 | partial(250) 98.9/99.6
+   let 1 | misspelt(295) 92.2/69.8 | othername(945) 47.3/23.2 | partial(250) 76.2/94.0
+   let 2 | misspelt(295) 96.9/79.3 | othername(945) 64.9/38.2 | partial(250) 96.5/99.6
+   let 3 | misspelt(295) 94.9/71.9 | othername(945) 64.0/36.5 | partial(250) 98.8/99.6
+   let 23 | misspelt(295) 96.9/74.6 | othername(945) 65.1/36.6 | partial(250) 98.6/99.6
+data-lo | letters per syllable 1.70, different syllables 1066, information per syllable 7.3 bits
+   syl 1 | misspelt(265) 97.4/85.7 | othername(660) 70.2/47.0 | partial(213) 95.9/100.0
+   syl 2 | misspelt(265) 95.1/78.9 | othername(660) 67.6/42.1 | partial(213) 98.8/100.0
+   syl 3 | misspelt(265) 83.4/70.2 | othername(660) 57.9/37.1 | partial(213) 91.9/100.0
+   syl 12 | misspelt(265) 98.1/81.5 | othername(660) 71.1/46.2 | partial(213) 98.8/100.0
+   let 1 | misspelt(265) 95.5/80.0 | othername(660) 58.9/34.5 | partial(213) 84.0/97.2
+   let 2 | misspelt(265) 98.9/90.9 | othername(660) 73.9/48.6 | partial(213) 97.3/100.0
+   let 3 | misspelt(265) 98.1/88.3 | othername(660) 70.3/44.7 | partial(213) 98.7/100.0
+   let 23 | misspelt(265) 98.9/90.6 | othername(660) 72.4/45.6 | partial(213) 98.4/100.0
+data-my | letters per syllable 2.32, different syllables 1586, information per syllable 7.1 bits
+   syl 1 | misspelt(205) 91.7/79.0 | othername(1191) 64.7/43.8 | partial(250) 86.7/97.2
+   syl 2 | misspelt(205) 87.8/75.1 | othername(1191) 66.9/47.7 | partial(250) 98.3/99.6
+   syl 3 | misspelt(205) 74.6/62.0 | othername(1191) 59.9/41.8 | partial(250) 94.9/99.6
+   syl 12 | misspelt(205) 95.1/82.0 | othername(1191) 69.6/49.3 | partial(250) 98.0/99.6
+   let 1 | misspelt(205) 74.1/54.6 | othername(1191) 35.4/18.2 | partial(250) 53.3/55.6
+   let 2 | misspelt(205) 96.1/85.9 | othername(1191) 67.6/46.7 | partial(250) 92.9/99.6
+   let 3 | misspelt(205) 94.6/84.4 | othername(1191) 67.9/46.6 | partial(250) 96.3/99.6
+   let 23 | misspelt(205) 96.1/86.8 | othername(1191) 68.0/47.3 | partial(250) 95.8/99.6
+data-shn | letters per syllable 2.62, different syllables 1257, information per syllable 6.3 bits
+   syl 1 | misspelt(64) 95.3/84.4 | othername(235) 88.5/69.4 | partial(108) 92.9/90.7
+   syl 2 | misspelt(64) 95.3/40.6 | othername(235) 88.9/71.5 | partial(108) 97.1/95.4
+   syl 3 | misspelt(64) 90.6/31.3 | othername(235) 79.6/65.5 | partial(108) 86.6/95.4
+   syl 12 | misspelt(64) 50.0/42.2 | othername(235) 89.8/71.9 | partial(108) 98.6/95.4
+   let 1 | misspelt(64) 78.1/60.9 | othername(235) 60.0/29.8 | partial(108) 49.5/42.6
+   let 2 | misspelt(64) 96.9/90.6 | othername(235) 88.5/71.5 | partial(108) 95.0/94.4
+   let 3 | misspelt(64) 96.9/90.6 | othername(235) 88.9/71.1 | partial(108) 97.7/95.4
+   let 23 | misspelt(64) 50.0/40.6 | othername(235) 88.9/71.1 | partial(108) 97.5/95.4
+data-mnw | letters per syllable 1.94, different syllables 1082, information per syllable 7.3 bits
+   syl 1 | misspelt(53) 96.2/83.0 | othername(179) 89.4/71.5 | partial(250) 92.2/98.4
+   syl 2 | misspelt(53) 84.9/56.6 | othername(179) 86.6/65.4 | partial(250) 96.9/99.6
+   syl 3 | misspelt(53) 71.7/43.4 | othername(179) 72.1/54.2 | partial(250) 86.1/99.6
+   syl 12 | misspelt(53) 92.5/71.7 | othername(179) 90.5/73.2 | partial(250) 97.3/99.6
+   let 1 | misspelt(53) 90.6/73.6 | othername(179) 74.9/57.5 | partial(250) 78.1/94.0
+   let 2 | misspelt(53) 96.2/79.2 | othername(179) 87.7/67.6 | partial(250) 96.0/100.0
+   let 3 | misspelt(53) 96.2/73.6 | othername(179) 87.2/65.4 | partial(250) 98.0/100.0
+   let 23 | misspelt(53) 96.2/77.4 | othername(179) 89.4/68.7 | partial(250) 97.8/100.0
+data-blk | letters per syllable 2.30, different syllables 1142, information per syllable 8.0 bits
+   syl 1 | misspelt(95) 98.9/88.4 | othername(117) 82.9/59.8 | partial(51) 98.4/100.0
+   syl 2 | misspelt(95) 94.7/77.9 | othername(117) 76.1/53.0 | partial(51) 97.4/100.0
+   syl 3 | misspelt(95) 81.1/71.6 | othername(117) 59.0/41.0 | partial(51) 83.7/100.0
+   syl 12 | misspelt(95) 97.9/85.3 | othername(117) 83.8/58.1 | partial(51) 99.5/100.0
+   let 1 | misspelt(95) 94.7/69.5 | othername(117) 60.7/35.0 | partial(51) 82.7/96.1
+   let 2 | misspelt(95) 100.0/92.6 | othername(117) 82.1/58.1 | partial(51) 98.9/100.0
+   let 3 | misspelt(95) 97.9/89.5 | othername(117) 84.6/54.7 | partial(51) 99.8/100.0
+   let 23 | misspelt(95) 98.9/90.5 | othername(117) 82.9/59.0 | partial(51) 99.8/100.0

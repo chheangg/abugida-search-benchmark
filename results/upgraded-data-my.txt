@@ -1,0 +1,4 @@
+data-my | -      share 0.00 | misspelt(198) 96.0/83.3 junk 8.6 of 10.0 | othername(1215) 66.7/48.2 junk 8.4 of 10.0 | partial(250) 98.6/99.2 junk 5.8 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0
+data-my | RSE    share 0.00 | misspelt(198) 96.5/88.4 junk 8.5 of 10.0 | othername(1215) 67.7/48.1 junk 8.4 of 10.0 | partial(250) 98.0/99.6 junk 5.8 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0
+data-my | N      share 0.00 | misspelt(198) 97.0/84.8 junk 8.6 of 10.0 | othername(1215) 65.1/45.5 junk 8.5 of 10.0 | partial(250) 91.8/98.8 junk 6.3 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0
+data-my | NRSE   share 0.00 | misspelt(198) 97.5/86.9 junk 8.6 of 10.0 | othername(1215) 66.8/46.2 junk 8.5 of 10.0 | partial(250) 95.6/99.6 junk 6.1 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0

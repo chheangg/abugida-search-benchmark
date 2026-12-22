@@ -1,0 +1,4 @@
+data-km | RSE  none      | misspelt(306) 98.4/85.3 junk 8.3 of 10.0 | othername(947) 66.2/42.9 junk 8.5 of 10.0 | partial(250) 97.8/100.0 junk 5.6 of 10.0 | spacing(247) 100.0/96.8 junk 7.9 of 10.0
+data-km | RSE  whole0.7  | misspelt(306) 99.0/91.2 junk 8.3 of 10.0 | othername(947) 66.1/41.1 junk 8.5 of 10.0 | partial(250) 97.8/100.0 junk 5.6 of 10.0 | spacing(247) 100.0/96.8 junk 7.9 of 10.0
+data-km | RSE  1:0.5:0   | misspelt(306) 99.7/93.1 junk 8.3 of 10.0 | othername(947) 61.1/36.9 junk 8.7 of 10.0 | partial(250) 96.7/100.0 junk 5.7 of 10.0 | spacing(247) 100.0/99.6 junk 7.9 of 10.0
+   second look: 1.52 ms per search

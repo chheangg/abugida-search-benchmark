@@ -1,0 +1,4 @@
+pages-th | -      share 0.00 | typo(363) 20.6/18.7 junk 5.9 of 10.0
+pages-th | RSE    share 0.00 | typo(363) 24.9/23.4 junk 5.3 of 10.0
+pages-th | N      share 0.00 | typo(363) 12.7/14.6 junk 7.5 of 10.0
+pages-th | NRSE   share 0.00 | typo(363) 19.1/20.7 junk 6.6 of 10.0

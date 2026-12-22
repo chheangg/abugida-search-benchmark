@@ -4,11 +4,11 @@
 <text x="28" y="112" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Khmer</text>
 <text x="288" y="112" fill="#666666" font-size="12" font-weight="400" text-anchor="end">306 searches</text>
 <text x="28" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M152 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 126h97.9q4.0 0 4.0 4v6q0 4 -4.0 4h-97.9z" fill="#257de0"/>
+<path d="M152 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 126h98.3q4.0 0 4.0 4v6q0 4 -4.0 4h-98.3z" fill="#257de0"/>
 <text x="288" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="end">98</text>
 <text x="28" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
-<path d="M152 152h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 152h79.9q4.0 0 4.0 4v6q0 4 -4.0 4h-79.9z" fill="#257de0"/>
-<text x="288" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="end">81</text>
+<path d="M152 152h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 152h77.2q4.0 0 4.0 4v6q0 4 -4.0 4h-77.2z" fill="#257de0"/>
+<text x="288" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="end">78</text>
 <text x="28" y="190" fill="#191919" font-size="13" font-weight="400" text-anchor="start">2-letter pieces</text>
 <path d="M152 178h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 178h97.6q4.0 0 4.0 4v6q0 4 -4.0 4h-97.6z" fill="#a8a8a8"/>
 <text x="288" y="190" fill="#191919" font-size="13" font-weight="400" text-anchor="end">98</text>
@@ -24,8 +24,8 @@
 <text x="310" y="112" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Thai</text>
 <text x="570" y="112" fill="#666666" font-size="12" font-weight="400" text-anchor="end">290 searches</text>
 <text x="310" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M434 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 126h95.0q4.0 0 4.0 4v6q0 4 -4.0 4h-95.0z" fill="#257de0"/>
-<text x="570" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="end">95</text>
+<path d="M434 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 126h95.3q4.0 0 4.0 4v6q0 4 -4.0 4h-95.3z" fill="#257de0"/>
+<text x="570" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="end">96</text>
 <text x="310" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
 <path d="M434 152h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 152h65.3q4.0 0 4.0 4v6q0 4 -4.0 4h-65.3z" fill="#257de0"/>
 <text x="570" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="end">67</text>
@@ -44,11 +44,11 @@
 <text x="592" y="112" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Lao</text>
 <text x="852" y="112" fill="#666666" font-size="12" font-weight="400" text-anchor="end">279 searches</text>
 <text x="592" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M716 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M716 126h98.9q4.0 0 4.0 4v6q0 4 -4.0 4h-98.9z" fill="#257de0"/>
+<path d="M716 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M716 126h99.3q4.0 0 4.0 4v6q0 4 -4.0 4h-99.3z" fill="#257de0"/>
 <text x="852" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="end">99</text>
 <text x="592" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
-<path d="M716 152h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M716 152h86.8q4.0 0 4.0 4v6q0 4 -4.0 4h-86.8z" fill="#257de0"/>
-<text x="852" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="end">87</text>
+<path d="M716 152h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M716 152h87.5q4.0 0 4.0 4v6q0 4 -4.0 4h-87.5z" fill="#257de0"/>
+<text x="852" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="end">88</text>
 <text x="592" y="190" fill="#191919" font-size="13" font-weight="400" text-anchor="start">2-letter pieces</text>
 <path d="M716 178h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M716 178h98.5q4.0 0 4.0 4v6q0 4 -4.0 4h-98.5z" fill="#a8a8a8"/>
 <text x="852" y="190" fill="#191919" font-size="13" font-weight="400" text-anchor="end">99</text>
@@ -64,11 +64,11 @@
 <text x="28" y="318" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Burmese</text>
 <text x="288" y="318" fill="#666666" font-size="12" font-weight="400" text-anchor="end">198 searches</text>
 <text x="28" y="344" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M152 332h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 332h95.8q4.0 0 4.0 4v6q0 4 -4.0 4h-95.8z" fill="#257de0"/>
-<text x="288" y="344" fill="#191919" font-size="13" font-weight="600" text-anchor="end">96</text>
+<path d="M152 332h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 332h96.4q4.0 0 4.0 4v6q0 4 -4.0 4h-96.4z" fill="#257de0"/>
+<text x="288" y="344" fill="#191919" font-size="13" font-weight="600" text-anchor="end">97</text>
 <text x="28" y="370" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
-<path d="M152 358h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 358h69.5q4.0 0 4.0 4v6q0 4 -4.0 4h-69.5z" fill="#257de0"/>
-<text x="288" y="370" fill="#191919" font-size="13" font-weight="600" text-anchor="end">71</text>
+<path d="M152 358h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 358h68.5q4.0 0 4.0 4v6q0 4 -4.0 4h-68.5z" fill="#257de0"/>
+<text x="288" y="370" fill="#191919" font-size="13" font-weight="600" text-anchor="end">70</text>
 <text x="28" y="396" fill="#191919" font-size="13" font-weight="400" text-anchor="start">2-letter pieces</text>
 <path d="M152 384h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 384h96.9q4.0 0 4.0 4v6q0 4 -4.0 4h-96.9z" fill="#a8a8a8"/>
 <text x="288" y="396" fill="#191919" font-size="13" font-weight="400" text-anchor="end">97</text>
@@ -84,11 +84,11 @@
 <text x="310" y="318" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Shan</text>
 <text x="570" y="318" fill="#666666" font-size="12" font-weight="400" text-anchor="end">56 searches</text>
 <text x="310" y="344" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M434 332h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 332h96.3q4.0 0 4.0 4v6q0 4 -4.0 4h-96.3z" fill="#257de0"/>
-<text x="570" y="344" fill="#191919" font-size="13" font-weight="600" text-anchor="end">96</text>
+<path d="M434 332h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 332h98.1q4.0 0 4.0 4v6q0 4 -4.0 4h-98.1z" fill="#257de0"/>
+<text x="570" y="344" fill="#191919" font-size="13" font-weight="600" text-anchor="end">98</text>
 <text x="310" y="370" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
-<path d="M434 358h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 358h85.1q4.0 0 4.0 4v6q0 4 -4.0 4h-85.1z" fill="#257de0"/>
-<text x="570" y="370" fill="#191919" font-size="13" font-weight="600" text-anchor="end">86</text>
+<path d="M434 358h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 358h88.9q4.0 0 4.0 4v6q0 4 -4.0 4h-88.9z" fill="#257de0"/>
+<text x="570" y="370" fill="#191919" font-size="13" font-weight="600" text-anchor="end">89</text>
 <text x="310" y="396" fill="#191919" font-size="13" font-weight="400" text-anchor="start">2-letter pieces</text>
 <path d="M434 384h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 384h96.3q4.0 0 4.0 4v6q0 4 -4.0 4h-96.3z" fill="#a8a8a8"/>
 <text x="570" y="396" fill="#191919" font-size="13" font-weight="400" text-anchor="end">96</text>
@@ -124,8 +124,8 @@
 <text x="28" y="524" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Pa&#x27;O</text>
 <text x="288" y="524" fill="#666666" font-size="12" font-weight="400" text-anchor="end">104 searches</text>
 <text x="28" y="550" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M152 538h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 538h98.0q4.0 0 4.0 4v6q0 4 -4.0 4h-98.0z" fill="#257de0"/>
-<text x="288" y="550" fill="#191919" font-size="13" font-weight="600" text-anchor="end">98</text>
+<path d="M152 538h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 538h99.0q4.0 0 4.0 4v6q0 4 -4.0 4h-99.0z" fill="#257de0"/>
+<text x="288" y="550" fill="#191919" font-size="13" font-weight="600" text-anchor="end">99</text>
 <text x="28" y="576" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
 <path d="M152 564h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M152 564h87.0q4.0 0 4.0 4v6q0 4 -4.0 4h-87.0z" fill="#257de0"/>
 <text x="288" y="576" fill="#191919" font-size="13" font-weight="600" text-anchor="end">88</text>
@@ -144,10 +144,10 @@
 <text x="310" y="524" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Tibetan</text>
 <text x="570" y="524" fill="#666666" font-size="12" font-weight="400" text-anchor="end">893 searches</text>
 <text x="310" y="550" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M434 538h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 538h99.4q4.0 0 4.0 4v6q0 4 -4.0 4h-99.4z" fill="#257de0"/>
-<text x="570" y="550" fill="#191919" font-size="13" font-weight="600" text-anchor="end">99</text>
+<path d="M434 538h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 538h99.6q4.0 0 4.0 4v6q0 4 -4.0 4h-99.6z" fill="#257de0"/>
+<text x="570" y="550" fill="#191919" font-size="13" font-weight="600" text-anchor="end">100</text>
 <text x="310" y="576" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
-<path d="M434 564h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 564h96.4q4.0 0 4.0 4v6q0 4 -4.0 4h-96.4z" fill="#257de0"/>
+<path d="M434 564h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 564h96.8q4.0 0 4.0 4v6q0 4 -4.0 4h-96.8z" fill="#257de0"/>
 <text x="570" y="576" fill="#191919" font-size="13" font-weight="600" text-anchor="end">97</text>
 <text x="310" y="602" fill="#191919" font-size="13" font-weight="400" text-anchor="start">2-letter pieces</text>
 <path d="M434 590h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 590h99.1q4.0 0 4.0 4v6q0 4 -4.0 4h-99.1z" fill="#a8a8a8"/>

@@ -1,68 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="518" viewBox="0 0 880 518" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><title>If you misspell a Thai word, is it still found?</title><rect width="880" height="518" rx="12" fill="#191919"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="488" viewBox="0 0 880 488" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><title>If you misspell a Thai word, is it still found?</title><rect width="880" height="488" rx="12" fill="#191919"/>
 <text x="28" y="44" fill="#efefef" font-size="22" font-weight="600" text-anchor="start">If you misspell a Thai word, is it still found?</text>
-<text x="28" y="70" fill="#9c9c9c" font-size="14" font-weight="400" text-anchor="start">1,508 real typos from Twitter. Blue is this project.</text>
+<text x="28" y="70" fill="#9c9c9c" font-size="14" font-weight="400" text-anchor="start">754 real typos from Twitter the rules never saw. Blue is this project.</text>
 <text x="330" y="108" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">Finds the right word</text>
 <text x="330" y="126" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="start">in the first 10 results, out of 100 tries</text>
 <text x="620" y="108" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">Puts it first</text>
 <text x="620" y="126" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="start">out of 100 tries</text>
-<text x="28" y="156" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">PyThaiNLP words + my letter backup</text>
-<path d="M330 144h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 144h131.6q4.0 0 4.0 4v6q0 4 -4.0 4h-131.6z" fill="#338ced"/>
-<text x="540" y="156" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">68</text>
-<path d="M620 144h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 144h48.2q4.0 0 4.0 4v6q0 4 -4.0 4h-48.2z" fill="#338ced"/>
-<text x="830" y="156" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">26</text>
+<text x="28" y="156" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">My method + second look</text>
+<path d="M330 144h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 144h148.6q4.0 0 4.0 4v6q0 4 -4.0 4h-148.6z" fill="#338ced"/>
+<text x="540" y="156" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">76</text>
+<path d="M620 144h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 144h101.6q4.0 0 4.0 4v6q0 4 -4.0 4h-101.6z" fill="#338ced"/>
+<text x="830" y="156" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">53</text>
 <text x="28" y="186" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">My method (Lucene)</text>
-<path d="M330 174h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 174h126.8q4.0 0 4.0 4v6q0 4 -4.0 4h-126.8z" fill="#338ced"/>
-<text x="540" y="186" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">65</text>
-<path d="M620 174h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 174h65.4q4.0 0 4.0 4v6q0 4 -4.0 4h-65.4z" fill="#338ced"/>
-<text x="830" y="186" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">35</text>
-<text x="28" y="216" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">Word splitter ICU + my letter backup</text>
-<path d="M330 204h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 204h124.2q4.0 0 4.0 4v6q0 4 -4.0 4h-124.2z" fill="#338ced"/>
-<text x="540" y="216" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">64</text>
-<path d="M620 204h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 204h52.8q4.0 0 4.0 4v6q0 4 -4.0 4h-52.8z" fill="#338ced"/>
-<text x="830" y="216" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">28</text>
-<text x="28" y="246" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">My letter pieces inside Typesense</text>
-<path d="M330 234h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 234h117.4q4.0 0 4.0 4v6q0 4 -4.0 4h-117.4z" fill="#338ced"/>
-<text x="540" y="246" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">61</text>
-<path d="M620 234h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 234h66.8q4.0 0 4.0 4v6q0 4 -4.0 4h-66.8z" fill="#338ced"/>
-<text x="830" y="246" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">35</text>
-<text x="28" y="276" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">2-letter pieces</text>
-<path d="M330 264h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 264h104.0q4.0 0 4.0 4v6q0 4 -4.0 4h-104.0z" fill="#6e6e6e"/>
-<text x="540" y="276" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">54</text>
-<path d="M620 264h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 264h52.8q4.0 0 4.0 4v6q0 4 -4.0 4h-52.8z" fill="#6e6e6e"/>
-<text x="830" y="276" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">28</text>
-<text x="28" y="306" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">3-letter pieces</text>
-<path d="M330 294h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 294h88.6q4.0 0 4.0 4v6q0 4 -4.0 4h-88.6z" fill="#6e6e6e"/>
-<text x="540" y="306" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">46</text>
-<path d="M620 294h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 294h43.0q4.0 0 4.0 4v6q0 4 -4.0 4h-43.0z" fill="#6e6e6e"/>
-<text x="830" y="306" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">24</text>
-<text x="28" y="336" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Meilisearch</text>
-<path d="M330 324h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 324h66.2q4.0 0 4.0 4v6q0 4 -4.0 4h-66.2z" fill="#6e6e6e"/>
-<text x="540" y="336" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">35</text>
-<path d="M620 324h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 324h38.8q4.0 0 4.0 4v6q0 4 -4.0 4h-38.8z" fill="#6e6e6e"/>
-<text x="830" y="336" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">21</text>
-<text x="28" y="366" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Typesense, default</text>
-<path d="M330 354h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 354h47.8q4.0 0 4.0 4v6q0 4 -4.0 4h-47.8z" fill="#6e6e6e"/>
-<text x="540" y="366" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">26</text>
-<path d="M620 354h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 354h31.8q4.0 0 4.0 4v6q0 4 -4.0 4h-31.8z" fill="#6e6e6e"/>
-<text x="830" y="366" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">18</text>
+<path d="M330 174h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 174h141.6q4.0 0 4.0 4v6q0 4 -4.0 4h-141.6z" fill="#338ced"/>
+<text x="540" y="186" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">73</text>
+<path d="M620 174h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 174h80.4q4.0 0 4.0 4v6q0 4 -4.0 4h-80.4z" fill="#338ced"/>
+<text x="830" y="186" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">42</text>
+<text x="28" y="216" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">My letter pieces inside Typesense</text>
+<path d="M330 204h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 204h125.8q4.0 0 4.0 4v6q0 4 -4.0 4h-125.8z" fill="#338ced"/>
+<text x="540" y="216" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">65</text>
+<path d="M620 204h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 204h72.6q4.0 0 4.0 4v6q0 4 -4.0 4h-72.6z" fill="#338ced"/>
+<text x="830" y="216" fill="#efefef" font-size="14" font-weight="600" text-anchor="start">38</text>
+<text x="28" y="246" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">2-letter pieces</text>
+<path d="M330 234h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 234h107.2q4.0 0 4.0 4v6q0 4 -4.0 4h-107.2z" fill="#6e6e6e"/>
+<text x="540" y="246" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">56</text>
+<path d="M620 234h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 234h59.2q4.0 0 4.0 4v6q0 4 -4.0 4h-59.2z" fill="#6e6e6e"/>
+<text x="830" y="246" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">32</text>
+<text x="28" y="276" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">3-letter pieces</text>
+<path d="M330 264h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 264h90.6q4.0 0 4.0 4v6q0 4 -4.0 4h-90.6z" fill="#6e6e6e"/>
+<text x="540" y="276" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">47</text>
+<path d="M620 264h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 264h41.4q4.0 0 4.0 4v6q0 4 -4.0 4h-41.4z" fill="#6e6e6e"/>
+<text x="830" y="276" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">23</text>
+<text x="28" y="306" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Meilisearch</text>
+<path d="M330 294h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 294h67.0q4.0 0 4.0 4v6q0 4 -4.0 4h-67.0z" fill="#6e6e6e"/>
+<text x="540" y="306" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">36</text>
+<path d="M620 294h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 294h38.4q4.0 0 4.0 4v6q0 4 -4.0 4h-38.4z" fill="#6e6e6e"/>
+<text x="830" y="306" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">21</text>
+<text x="28" y="336" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Typesense, default</text>
+<path d="M330 324h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 324h45.4q4.0 0 4.0 4v6q0 4 -4.0 4h-45.4z" fill="#6e6e6e"/>
+<text x="540" y="336" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">25</text>
+<path d="M620 324h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 324h28.4q4.0 0 4.0 4v6q0 4 -4.0 4h-28.4z" fill="#6e6e6e"/>
+<text x="830" y="336" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">16</text>
+<text x="28" y="366" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Word splitter ICU</text>
+<path d="M330 354h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 354h29.6q4.0 0 4.0 4v6q0 4 -4.0 4h-29.6z" fill="#6e6e6e"/>
+<text x="540" y="366" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">17</text>
+<path d="M620 354h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 354h12.4q4.0 0 4.0 4v6q0 4 -4.0 4h-12.4z" fill="#6e6e6e"/>
+<text x="830" y="366" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">8</text>
 <text x="28" y="396" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Typesense, language set</text>
-<path d="M330 384h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 384h30.4q4.0 0 4.0 4v6q0 4 -4.0 4h-30.4z" fill="#6e6e6e"/>
-<text x="540" y="396" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">17</text>
-<path d="M620 384h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 384h16.6q4.0 0 4.0 4v6q0 4 -4.0 4h-16.6z" fill="#6e6e6e"/>
-<text x="830" y="396" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">10</text>
-<text x="28" y="426" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Word splitter ICU</text>
-<path d="M330 414h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 414h29.4q4.0 0 4.0 4v6q0 4 -4.0 4h-29.4z" fill="#6e6e6e"/>
-<text x="540" y="426" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">17</text>
-<path d="M620 414h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 414h11.4q4.0 0 4.0 4v6q0 4 -4.0 4h-11.4z" fill="#6e6e6e"/>
-<text x="830" y="426" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">8</text>
-<text x="28" y="456" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Lucene&#x27;s own Thai search</text>
-<path d="M330 444h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 444h17.0q4.0 0 4.0 4v6q0 4 -4.0 4h-17.0z" fill="#6e6e6e"/>
-<text x="540" y="456" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">11</text>
-<path d="M620 444h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 444h5.6q4.0 0 4.0 4v6q0 4 -4.0 4h-5.6z" fill="#6e6e6e"/>
-<text x="830" y="456" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">5</text>
-<text x="28" y="486" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">PyThaiNLP words</text>
-<path d="M330 474h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 474h10.4q4.0 0 4.0 4v6q0 4 -4.0 4h-10.4z" fill="#6e6e6e"/>
-<text x="540" y="486" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">7</text>
-<path d="M620 474h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 474h10.4q4.0 0 4.0 4v6q0 4 -4.0 4h-10.4z" fill="#6e6e6e"/>
-<text x="830" y="486" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">7</text>
+<path d="M330 384h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 384h27.6q4.0 0 4.0 4v6q0 4 -4.0 4h-27.6z" fill="#6e6e6e"/>
+<text x="540" y="396" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">16</text>
+<path d="M620 384h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 384h13.6q4.0 0 4.0 4v6q0 4 -4.0 4h-13.6z" fill="#6e6e6e"/>
+<text x="830" y="396" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">9</text>
+<text x="28" y="426" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Lucene&#x27;s own Thai search</text>
+<path d="M330 414h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 414h15.4q4.0 0 4.0 4v6q0 4 -4.0 4h-15.4z" fill="#6e6e6e"/>
+<text x="540" y="426" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">10</text>
+<path d="M620 414h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 414h5.6q4.0 0 4.0 4v6q0 4 -4.0 4h-5.6z" fill="#6e6e6e"/>
+<text x="830" y="426" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">5</text>
+<text x="28" y="456" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Lucene default</text>
+<path d="M330 444h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M330 444h0.0q0.2 0 0.2 4v6q0 4 -0.2 4h-0.0z" fill="#6e6e6e"/>
+<text x="540" y="456" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">0</text>
+<path d="M620 444h196.0q4.0 0 4.0 4v6q0 4 -4.0 4h-196.0z" fill="#282828"/><path d="M620 444h0.0q0.2 0 0.2 4v6q0 4 -0.2 4h-0.0z" fill="#6e6e6e"/>
+<text x="830" y="456" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">0</text>
 </svg>

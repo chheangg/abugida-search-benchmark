@@ -1,0 +1,4 @@
+data-my | RSE  none      | misspelt(198) 96.5/88.4 junk 8.5 of 10.0 | othername(1215) 67.7/48.1 junk 8.4 of 10.0 | partial(250) 98.0/99.6 junk 5.8 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0
+data-my | RSE  whole0.7  | misspelt(198) 98.5/93.9 junk 8.5 of 10.0 | othername(1215) 67.2/44.4 junk 8.4 of 10.0 | partial(250) 98.0/99.6 junk 5.8 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0
+data-my | RSE  1:0.5:0   | misspelt(198) 99.0/94.9 junk 8.5 of 10.0 | othername(1215) 62.6/37.9 junk 8.5 of 10.0 | partial(250) 94.9/100.0 junk 6.0 of 10.0 | spacing(87) 100.0/100.0 junk 8.6 of 10.0
+   second look: 1.01 ms per search

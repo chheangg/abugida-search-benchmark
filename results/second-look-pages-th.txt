@@ -1,0 +1,4 @@
+pages-th | RSE  none      | typo(363) 24.9/23.4 junk 5.3 of 10.0
+pages-th | RSE  whole0.7  | typo(363) 24.9/23.4 junk 5.3 of 10.0
+pages-th | RSE  1:0.5:0   | typo(363) 37.7/31.7 junk 3.5 of 10.0
+   second look: 1.39 ms per search

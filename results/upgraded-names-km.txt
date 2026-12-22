@@ -1,0 +1,4 @@
+names-km | -      share 0.00 | misspelt(306) 98.0/82.0 junk 8.3 of 10.0
+names-km | RSE    share 0.00 | misspelt(306) 98.4/85.3 junk 8.3 of 10.0
+names-km | N      share 0.00 | misspelt(306) 97.7/83.3 junk 8.4 of 10.0
+names-km | NRSE   share 0.00 | misspelt(306) 99.0/85.6 junk 8.3 of 10.0

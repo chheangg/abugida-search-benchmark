@@ -24,22 +24,12 @@ names-lo | Typesense 30.2, language set | alias(283) 54.1/48.8 nothing at all 1%
 names-my | Typesense 30.2, default | alias(198) 47.0/37.9 nothing at all 27%
 names-my | Typesense 30.2, language set | alias(198) 33.8/31.3 nothing at all 0%
 names-shn | Typesense 30.2, default | alias(56) 23.2/21.4 nothing at all 16%
-typos-km | Typesense with our pieces | typo(447) 72.9/49.7 nothing at all 0%
-names-km | Typesense with our pieces | alias(306) 80.7/63.7 nothing at all 0%
-names-th | Typesense with our pieces | alias(290) 66.6/60.7 nothing at all 0%
-names-lo | Typesense with our pieces | alias(283) 87.3/78.8 nothing at all 0%
-names-my | Typesense with our pieces | alias(198) 70.7/60.6 nothing at all 0%
 names-mnw | Typesense 30.2, default | alias(52) 55.8/50.0 nothing at all 23%
 names-blk | Typesense 30.2, default | alias(104) 68.3/63.5 nothing at all 23%
 names-bo | Typesense 30.2, default | alias(893) 72.9/68.2 nothing at all 7%
 names-bo | Typesense 30.2, language set | alias(893) 91.2/77.0 nothing at all 0%
 names-dz | Typesense 30.2, default | alias(55) 52.7/41.8 nothing at all 33%
 names-dz | Typesense 30.2, language set | alias(55) 72.7/58.2 nothing at all 0%
-names-shn | Typesense with our pieces | alias(56) 85.7/83.9 nothing at all 0%
-names-mnw | Typesense with our pieces | alias(52) 76.9/63.5 nothing at all 0%
-names-blk | Typesense with our pieces | alias(104) 87.5/77.9 nothing at all 0%
-names-bo | Typesense with our pieces | alias(893) 96.5/94.1 nothing at all 0%
-names-dz | Typesense with our pieces | alias(55) 96.4/83.6 nothing at all 0%
 tweets-th | Typesense with our pieces | typo(1508) 60.7/35.4 nothing at all 1%
 typos-km | Meilisearch | typo(447) 33.1/17.4 nothing at all 8%
 names-km | Meilisearch | alias(306) 53.6/37.6 nothing at all 5%
@@ -51,3 +41,17 @@ names-mnw | Meilisearch | alias(52) 90.4/78.8 nothing at all 10%
 names-blk | Meilisearch | alias(104) 95.2/92.3 nothing at all 3%
 names-bo | Meilisearch | alias(893) 96.0/93.3 nothing at all 1%
 names-dz | Meilisearch | alias(55) 85.5/80.0 nothing at all 2%
+typos-th | Typesense 30.2, default | typo(754) 24.7/16.2 nothing at all 11%
+typos-th | Typesense 30.2, language set | typo(754) 15.8/8.8 nothing at all 1%
+typos-th | Meilisearch | typo(754) 35.5/21.2 nothing at all 3%
+typos-km | Typesense with our pieces | typo(447) 73.4/52.8 nothing at all 0%
+typos-th | Typesense with our pieces | typo(754) 64.9/38.3 nothing at all 0%
+names-km | Typesense with our pieces | alias(306) 78.1/64.4 nothing at all 0%
+names-th | Typesense with our pieces | alias(290) 66.6/58.3 nothing at all 0%
+names-lo | Typesense with our pieces | alias(283) 88.0/79.9 nothing at all 0%
+names-my | Typesense with our pieces | alias(198) 69.7/62.1 nothing at all 0%
+names-shn | Typesense with our pieces | alias(56) 89.3/87.5 nothing at all 0%
+names-mnw | Typesense with our pieces | alias(52) 76.9/69.2 nothing at all 0%
+names-blk | Typesense with our pieces | alias(104) 87.5/79.8 nothing at all 0%
+names-bo | Typesense with our pieces | alias(893) 96.9/93.6 nothing at all 0%
+names-dz | Typesense with our pieces | alias(55) 96.4/81.8 nothing at all 0%

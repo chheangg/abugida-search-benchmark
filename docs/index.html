@@ -37,12 +37,12 @@ th,td{text-align:left;padding:7px 14px 7px 0;white-space:nowrap}thead th{border-
 <div class="wrap" id="table" style="margin-top:16px" aria-live="polite"></div>
 
 <h2>3. Methods</h2>
-<p><b>This project.</b> Two fields with equal weight. The first holds pairs of neighbouring syllables. The second merges letters that sound the same, drops tone marks, and holds every 2 neighbouring letters of the result.</p>
+<p><b>This project.</b> Two fields with equal weight. The first holds pairs of neighbouring syllables. The second merges letters that sound the same, drops tone marks, and holds 2-letter pieces of the result: neighbours, letters one apart, and the first and last letter of each run.</p>
 <p><b>2-letter pieces.</b> Every 2 neighbouring letters, with nothing merged.</p>
 <p><b>Word splitter.</b> The word splitter built into your browser. Lucene uses a similar one, ICU. They are not identical: on the Khmer test Chrome finds 51%, ICU in Lucene 64%.</p>
 
 <h2>4. Limits</h2>
-<p>The letter rules were written by this project, and only the Khmer ones were checked by a native speaker. The Thai, Lao and Burmese rules were written after looking at Wikipedia redirects like the ones tested here, which may favour this project. Finding more also means showing more: many of the 10 results are unrelated. On these titles 2-letter pieces do about as well as this project. The gap is on real Thai typos, which are reported in the <a href="https://github.com/chheangg/abugida-search-benchmark">repository</a>.</p>
+<p>The letter rules were written by this project, and only the Khmer ones were checked by a native speaker. The Thai, Lao and Burmese rules were written after looking at Wikipedia redirects like the ones tested here, which may favour this project. Finding more also means showing more: many of the 10 results are unrelated. On these titles 2-letter pieces do about as well as this project. The gap is on real typos, which are reported in the <a href="https://github.com/chheangg/abugida-search-benchmark">repository</a>.</p>
 
 <h2>References</h2>
 <p class="small">Buoy, R., Taing, N., Chenda, S. (2021). <a href="https://arxiv.org/abs/2112.08918">Khmer Word Search: Challenges, Solutions, and Semantic-Aware Search</a>.<br>
@@ -70,7 +70,7 @@ function show() { const q = $('q').value.trim(); $('cols').replaceChildren(); $(
   for (const m of use) { const r = get(m).search(q), c = el('section', undefined, 'col ' + m), at = r.indexOf(answer); c.append(el('h3', METHODS[m].name));
     if (answer >= 0) c.append(el('div', at < 0 ? 'Not in the first 10' : `Right answer at #${at + 1}`, 'small'));
     if (r.length) { const o = el('ol'); o.lang = lang; r.forEach(d => { const li = el('li', data.docs[d], d === answer ? 'right' : ''); if (d === answer) li.append(' ✓'); o.append(li); }); c.append(o); } else c.append(el('p', 'No results.', 'small soft'));
-    const t = METHODS[m].fields.map(f => f(q, lang).join(' · ')).join('  |  '), p = el('p', undefined, 'cut'), s = el('span', t || 'nothing'); s.lang = lang; p.append('Search cut into: ', s); c.append(p); $('cols').append(c); } }
+    const t = METHODS[m].fields.map(f => f(q, lang).map(x => x.replace(/^(\D)0(\D)$/u, '$1_$2').replace(/^1(\D)$/u, '^$1').replace(/^(\D)2$/u, '$1$')).join(' · ')).join('  |  '), p = el('p', undefined, 'cut'), s = el('span', t || 'nothing'); s.lang = lang; p.append('Search cut into: ', s); c.append(p); $('cols').append(c); } }
 const wilson = (k, n) => { const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return `${(100 * p).toFixed(1)}% (${(100 * (c - h)).toFixed(0)} to ${(100 * (c + h)).toFixed(0)})`; };
 async function runAll() { const l = lang, d = data, rows = []; $('run').disabled = true; $('table').textContent = 'Running…';
   for (const m of use) { await new Promise(r => setTimeout(r, 20)); if (l !== lang) return; let f = 0, o = 0; const x = get(m); for (const [q, a] of d.tests) { const r = x.search(q); f += r.includes(a); o += r[0] === a; } rows.push([m, f, o]); }

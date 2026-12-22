@@ -11,26 +11,34 @@ This project measures how bad that is in nine languages, and tests a small fix. 
   <img alt="Khmer misspellings found by each method" src="charts/khmer-light.svg">
 </picture>
 
-In Khmer, Typesense finds 35 of 100 misspelled words. With this fix inside it, it finds 73. The lead of my method over plain 2-letter pieces is too small to count here (1.3 points, 95% interval -2.5 to 4.7).
+In Khmer, Typesense finds 35 of 100 misspelled words. With this fix inside it, it finds 73.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/thai-dark.svg">
   <img alt="Thai typos found by each method" src="charts/thai-light.svg">
 </picture>
 
-In Thai it goes from 26 to 61, and the lead over 2-letter pieces is real (11 points, 9 to 14).
+In Thai it goes from 25 to 65.
 
 ## How the fix works
 
 Most people who misspell a word still write it the way it sounds. So the fix ignores the differences you can't hear:
 
-1. **Merge letters that sound the same.** Thai `ก` and `ค`, Lao `ຣ` and `ລ`, Khmer `ដ` and `ត` become one letter. Long and short vowels are merged too, and tone marks are dropped.
-2. **Cut the result into every 2 letters next to each other.** "abcd" becomes "ab", "bc", "cd". One wrong letter then breaks only two pieces, and the others still match.
-3. **Search this next to the normal text**, as a second field. An exact match scores in both fields, so it usually stays on top.
+1. **Merge letters that sound the same.** Thai `ก` and `ค`, Lao `ຣ` and `ລ`, Khmer `ដ` and `ត` become one letter. Long and short vowels are merged too, tone marks are dropped, and a letter typed many times ("soooo") counts once.
+2. **Cut the result into small pieces.** "abcd" becomes "ab", "bc", "cd", then "a_c", "b_d" (one letter apart), and "a" as the first and "d" as the last letter. One wrong letter breaks some pieces, and the others still match.
+3. **Search this next to the normal text**, as a second field. The normal field holds pairs of neighbouring syllables. An exact match scores in both, so it usually stays on top.
 
-It needs no trained model and no dictionary.
+It needs no trained model and no dictionary. Step 2 knows nothing about any language.
 
-"My method" in the graphs is this second field next to pairs of syllables. **The second field does most of the work**: it helps almost as much next to an ordinary word splitter ("Word splitter ICU + my letter backup").
+**Optional second look.** For dictionaries and name search, the first 100 results can be compared with the search letter by letter. If one is nearly the whole title, it moves up. Right at #1 goes from 58 to 64 in Khmer and from 42 to 53 in Thai. It is off by default because it hurts when someone uses a completely different name: right at #1 goes from 48 to 44 in Burmese and from 43 to 41 in Khmer.
+
+## What we learned about typos
+
+- **The first letter is usually right**: 88 to 98% of the time in seven of the eight languages we could measure. That is why the first letter gets its own piece.
+- **The best size depends on the task, not on the language.** Syllables are 1.6 letters long in Thai and 2.6 in Shan, but 2-letter pieces are the best size for typos, or within a point of it, in all eight languages we measured. For typing part of a title, 2 syllables do better in five of the six we measured.
+- **People shorten names differently.** Lao and Shan redirects keep the end of the title (86% and 91%), Burmese and Tibetan ones keep the beginning (88% and 90%), Khmer and Thai are mixed. A likely reason is grammar: Lao and Shan put the general word first ("province X"), Burmese and Tibetan put it last. A search box that only matches the start of a title would miss most of the short Lao and Shan names.
+
+These come from the half of the data used for learning (`scripts/how_people_type.py`, `src/Size.java`). The names are Wikipedia redirects, not logged searches. We found no published study of what people type into search in these languages.
 
 ## Nine languages, same test
 
@@ -43,33 +51,46 @@ Each search is a spelling that a Wikipedia editor saved as pointing to the right
 
 - **In Lucene, default search is weakest in the languages without spaces.** Tibetan and Dzongkha mark every syllable, so they already work well there, but not in Typesense.
 - **The fix is weaker inside Typesense than in Lucene**, probably because Typesense first looks for titles that contain every piece. On Burmese, Mon and Pa'O names, plain Meilisearch finds more than Typesense with the fix.
-- **Plain 2-letter pieces do as well as my method on these names.** My method pulls ahead on the Thai typos above, and when you type only part of a title (`partial` in `results/`).
+- **This test is easy.** Titles are short and the search is at most two letters off, so any letter method finds 95 of 100, plain 2-letter pieces included. It shows how the default settings do, not which letter method is best. The harder tests are below.
 - Shan, Mon, Pa'O and Dzongkha have few searches (52 to 104), so a few points there mean nothing.
 
 <details><summary>All numbers, out of 100</summary>
 
-| Found / right at #1 | Searches | **My method** | **Mine in Typesense** | 2-letter pieces | ICU | ICU + my backup | Lucene default | Meilisearch | Typesense | Typesense, language set |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Khmer | 306 | 98 / 82 | 81 / 64 | 98 / 84 | 64 / 37 | 98 / 79 | 17 / 8 | 54 / 38 | 49 / 42 | 41 / 34 |
-| Thai | 290 | 95 / 82 | 67 / 61 | 96 / 83 | 76 / 58 | 95 / 83 | 36 / 20 | 59 / 46 | 51 / 41 | 46 / 41 |
-| Lao | 279 | 99 / 87 | 87 / 79 | 99 / 90 | 77 / 62 | 98 / 86 | 43 / 36 | 87 / 78 | 68 / 62 | 54 / 49 |
-| Burmese | 198 | 96 / 84 | 71 / 61 | 97 / 85 | 82 / 64 | 96 / 84 | 31 / 24 | 76 / 71 | 47 / 38 | 34 / 31 |
-| Shan | 56 | 96 / 93 | 86 / 84 | 96 / 93 | 95 / 63 | 96 / 93 | 70 / 13 | 43 / 43 | 23 / 21 | n/a |
-| Mon | 52 | 100 / 89 | 77 / 64 | 98 / 92 | 92 / 81 | 100 / 90 | 33 / 27 | 90 / 79 | 56 / 50 | n/a |
-| Pa'O | 104 | 98 / 90 | 88 / 78 | 98 / 95 | 96 / 85 | 98 / 93 | 15 / 13 | 95 / 92 | 68 / 64 | n/a |
-| Tibetan | 893 | 99 / 96 | 97 / 94 | 99 / 96 | 99 / 96 | 99 / 96 | 99 / 96 | 96 / 93 | 73 / 68 | 91 / 77 |
-| Dzongkha | 55 | 100 / 95 | 96 / 84 | 98 / 95 | 96 / 93 | 100 / 95 | 96 / 93 | 86 / 80 | 53 / 42 | 73 / 58 |
+| Found / right at #1 | Searches | **My method** | **Mine in Typesense** | 2-letter pieces | ICU | Lucene default | Meilisearch | Typesense | Typesense, language set |
+|---|---|---|---|---|---|---|---|---|---|
+| Khmer | 306 | 98 / 85 | 78 / 64 | 98 / 84 | 64 / 37 | 17 / 8 | 54 / 38 | 49 / 42 | 41 / 34 |
+| Thai | 290 | 96 / 86 | 67 / 58 | 96 / 83 | 76 / 58 | 36 / 20 | 59 / 46 | 51 / 41 | 46 / 41 |
+| Lao | 279 | 99 / 90 | 88 / 80 | 99 / 90 | 77 / 62 | 43 / 36 | 87 / 78 | 68 / 62 | 54 / 49 |
+| Burmese | 198 | 97 / 88 | 70 / 62 | 97 / 85 | 82 / 64 | 31 / 24 | 76 / 71 | 47 / 38 | 34 / 31 |
+| Shan | 56 | 98 / 96 | 89 / 88 | 96 / 93 | 95 / 63 | 70 / 13 | 43 / 43 | 23 / 21 | n/a |
+| Mon | 52 | 100 / 92 | 77 / 69 | 98 / 92 | 92 / 81 | 33 / 27 | 90 / 79 | 56 / 50 | n/a |
+| Pa'O | 104 | 99 / 91 | 88 / 80 | 98 / 95 | 96 / 85 | 15 / 13 | 95 / 92 | 68 / 64 | n/a |
+| Tibetan | 893 | 100 / 97 | 97 / 94 | 99 / 96 | 99 / 96 | 99 / 96 | 96 / 93 | 73 / 68 | 91 / 77 |
+| Dzongkha | 55 | 100 / 95 | 96 / 82 | 98 / 95 | 96 / 93 | 96 / 93 | 86 / 80 | 53 / 42 | 73 / 58 |
 
 Typesense only accepts two-letter language codes, so it has no language setting for Shan, Mon and Pa'O. The Lao engine runs have 283 searches instead of 279.
 
 </details>
 
+## Harder tests
+
+| Found / right at #1 | Khmer typos (447) | Thai typos (754) | Thai typos in long pages (363) |
+|---|---|---|---|
+| **My method** | 92 / 58 | 73 / 42 | 25 / 23 |
+| **My method + second look** | 92 / 64 | 76 / 53 | 25 / 23 |
+| 2-letter pieces with the same upgrade, no sound rules | 89 / 57 | 67 / 37 | 19 / 21 |
+| 2-letter pieces | 81 / 48 | 56 / 32 | 13 / 15 |
+
+- **The upgrade helps plain 2-letter pieces too**, but they stay behind: by 6 points in Thai (95% interval 3 to 9) and 3 in Khmer (0 to 6). That gap is the sound rules and the syllable pairs.
+- **Long pages are still hard.** The page has to contain the correctly spelt word. 25 of 100 is better than 13, but not good.
+- **Junk:** on Thai typos 4.5 of the 10 results are unrelated, against 6.7 for plain 2-letter pieces. In Khmer it is 6.2 against 6.9. On names there is no difference.
+- **Plain spell check**, comparing the search with every title by edit distance, puts the right word first for 64 of 100 Khmer and 38 of 100 Thai typos. My method alone gets 58 and 42, with the second look 64 and 53. So on Khmer dictionary words spell check is just as good. It cannot search inside longer text, and it compares with every title on every search.
+
 ## Where it doesn't help
 
 | 733 real Thai questions | Found | Right at #1 |
 |---|---|---|
-| **My method** | 79% | 44% |
-| Word splitter ICU + my letter backup | 80% | 46% |
+| **My method** | 79% | 45% |
 | Word splitter ICU | 79% | 42% |
 | Lucene's own Thai search | 78% | 41% |
 | 2-letter pieces | 75% | 43% |
@@ -85,20 +106,21 @@ A long, correctly spelt question gives every method enough to go on. These are t
 
 - **Found**: the right answer is in the first 10 results. **Right at #1**: it is the first one.
 - **Lucene**: the search library inside Elasticsearch, OpenSearch and Solr. **Typesense** and **Meilisearch** are search engines many apps use.
-- **ICU**: the common free tool for splitting text into words. **PyThaiNLP**: the best known one for Thai.
+- **ICU**: the common free tool for splitting text into words.
 - **2-letter pieces, 3-letter pieces**: cutting the text every 2 or 3 letters, without merging any.
 
 ## Limits
 
 - No native speaker of any language here except Khmer has checked the rules or the searches. Corrections are welcome.
 - The Thai, Lao and Burmese rules were written after looking at swaps in the Wikipedia redirects, so the nine-language graph may flatter us there. The tweets were collected after that.
-- PyThaiNLP uses the same word list the tweet test searches in, which helps it there.
 - `results/` also has a test on Wikidata names. Some of those names look machine-made, and Lao has only 102 searches.
-- Typos still bring back many unrelated results, about 5 of 10 on the tweets and 8 to 9 of 10 on names.
+- Typos still bring back many unrelated results, 4 to 6 of 10 on real typos and 8 to 9 of 10 on names.
 - The engines were run once, by hand. Their Wikidata rows and three of their Thai typo rows are from before a small fix to our rules, which does not touch what the engines do.
-- Engines ran with default ranking, and someone who knows them well could tune them to do better. "Inside Typesense" means it was given letter pieces we had already cut, without the syllable pairs.
-- Two fields make a bigger index.
-- The rules for the five smaller languages were learned from half of the redirects (`scripts/swaps.py`). The nine-language graph uses only the other half.
+- Engines ran with default ranking, and someone who knows them well could tune them to do better. "Inside Typesense" means it was given letter pieces we had already cut, without the syllable pairs or the second look.
+- Two fields and more pieces make a bigger index. We did not measure how much.
+- Slang and short forms ("k" for "okay") are different words, not typos. They need a synonym list, as in English.
+- The second look was adjusted after a first version hurt different names and partial titles on the test half. Its settings were still chosen on the learning half.
+- The Khmer and Thai typos were split in half before the rules were chosen, and the graphs use only the unseen half (9 of the 447 Khmer typos are in both halves). The rules for the five smaller languages were learned from half of the redirects (`scripts/swaps.py`). The nine-language graph uses only the other half.
 - The Khmer typos and rules come from [khmer-search-benchmark](https://github.com/chheangg/khmer-search-benchmark), which explains how they were collected. `run.sh` can't rebuild that one set.
 
 ## Earlier work

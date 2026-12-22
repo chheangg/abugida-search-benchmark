@@ -1,0 +1,18 @@
+Khmer search typos         n=  419 | first wrong letter in the beginning 23% middle 31% end 46% | first letter right 96%, last letter right 49%
+Thai tweet typos           n=  563 | first wrong letter in the beginning 32% middle 40% end 28% | first letter right 88%, last letter right 69%
+km names                   n=  295 | first wrong letter in the beginning 31% middle 30% end 39% | first letter right 91%, last letter right 79%
+   km: shorter than the title 112, keeps the {'beginning': 50, 'middle': 7, 'end': 55} | longer than the title 157, extra words at the {'beginning': 115, 'both sides': 8, 'end': 34} | titles that start with a vowel written before its consonant 0%
+th names                   n=  295 | first wrong letter in the beginning 32% middle 43% end 26% | first letter right 92%, last letter right 90%
+   th: shorter than the title 94, keeps the {'end': 50, 'middle': 10, 'beginning': 34} | longer than the title 145, extra words at the {'beginning': 83, 'end': 53, 'both sides': 9} | titles that start with a vowel written before its consonant 23%
+lo names                   n=  269 | first wrong letter in the beginning 36% middle 34% end 29% | first letter right 96%, last letter right 93%
+   lo: shorter than the title 108, keeps the {'end': 93, 'beginning': 13, 'middle': 2} | longer than the title 45, extra words at the {'end': 11, 'beginning': 33, 'both sides': 1} | titles that start with a vowel written before its consonant 24%
+my names                   n=  205 | first wrong letter in the beginning 46% middle 35% end 19% | first letter right 89%, last letter right 82%
+   my: shorter than the title 198, keeps the {'beginning': 175, 'middle': 6, 'end': 17} | longer than the title 184, extra words at the {'end': 98, 'beginning': 44, 'both sides': 42} | titles that start with a vowel written before its consonant 0%
+shn names                  n=   64 | first wrong letter in the beginning 66% middle 6% end 28% | first letter right 47%, last letter right 88%
+   shn: shorter than the title 106, keeps the {'beginning': 8, 'end': 96, 'middle': 2} | longer than the title 10, extra words at the {'end': 4, 'beginning': 6} | titles that start with a vowel written before its consonant 0%
+mnw names                  n=   53 | first wrong letter in the beginning 43% middle 40% end 17% | first letter right 94%, last letter right 87%
+   mnw: shorter than the title 16, keeps the {'end': 2, 'beginning': 14} | longer than the title 16, extra words at the {'end': 9, 'beginning': 7} | titles that start with a vowel written before its consonant 0%
+blk names                  n=   95 | first wrong letter in the beginning 32% middle 39% end 29% | first letter right 96%, last letter right 96%
+   blk: shorter than the title 23, keeps the {'beginning': 23} | longer than the title 19, extra words at the {'both sides': 4, 'beginning': 3, 'end': 12} | titles that start with a vowel written before its consonant 0%
+bo names                   n=  871 | first wrong letter in the beginning 5% middle 2% end 92% | first letter right 98%, last letter right 8%
+   bo: shorter than the title 179, keeps the {'beginning': 161, 'end': 15, 'middle': 3} | longer than the title 54, extra words at the {'end': 50, 'both sides': 1, 'beginning': 3} | titles that start with a vowel written before its consonant 0%

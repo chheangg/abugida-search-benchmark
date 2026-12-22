@@ -23,6 +23,6 @@ done
 split() { [ -f $3/$1/$2.seg ] || venv/bin/python scripts/segment.py $1 $2 $3; }
 split th pythainlp data; split th budoux data; split lo laonlp data; split lo laonlp-syllable data; split my myword-syllable data
 split th pythainlp fresh/tweets; split th pythainlp fresh/wikidata; split lo laonlp fresh/wikidata; split my myword-syllable fresh/wikidata
-python3 scripts/names_sets.py km th lo my shn mnw blk bo dz
+python3 scripts/held_out.py; python3 scripts/names_sets.py km th lo my shn mnw blk bo dz
 ./bench.sh
 python3 scripts/chart.py; python3 scripts/demo_data.py

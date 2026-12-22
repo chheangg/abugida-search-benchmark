@@ -1,0 +1,4 @@
+names-lo | -      share 0.00 | misspelt(279) 98.9/86.7 junk 8.5 of 10.0 | spacing(4) 100.0/100.0 junk 6.5 of 10.0
+names-lo | RSE    share 0.00 | misspelt(279) 99.3/90.3 junk 8.5 of 10.0 | spacing(4) 100.0/100.0 junk 6.5 of 10.0
+names-lo | N      share 0.00 | misspelt(279) 98.9/90.0 junk 8.5 of 10.0 | spacing(4) 100.0/100.0 junk 6.5 of 10.0
+names-lo | NRSE   share 0.00 | misspelt(279) 99.6/90.3 junk 8.5 of 10.0 | spacing(4) 100.0/100.0 junk 6.5 of 10.0
