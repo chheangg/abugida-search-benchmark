@@ -1,0 +1,7 @@
+blk | split pairs + 2-letter backup | sounds-like 1.0 | misspeltB(104) 98.1/90.4 junk 8.8
+blk | Lucene default     | sounds-like 0.0 | misspeltB(104) 15.4/12.5 junk 0.3
+blk | Lucene default     | sounds-like 0.5 | misspeltB(104) 51.9/50.0 junk 0.4
+blk | ICU words          | sounds-like 0.0 | misspeltB(104) 96.2/84.6 junk 8.5
+blk | ICU words          | sounds-like 0.5 | misspeltB(104) 98.1/88.5 junk 8.6
+blk | ICU words + 2-letter backup | sounds-like 1.0 | misspeltB(104) 98.1/93.3 junk 8.8
+blk | 2-letter pieces    | sounds-like 0.0 | misspeltB(104) 98.1/95.2 junk 8.8

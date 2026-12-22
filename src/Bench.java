@@ -7,9 +7,9 @@ public class Bench {
     "th", Pattern.compile("[\u0e40-\u0e44]?[\u0e01-\u0e2e][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]*[\u0e30\u0e32\u0e33\u0e45]*|[\u0e00-\u0e7f]"),
     "lo", Pattern.compile("[\u0ec0-\u0ec4]?[\u0e81-\u0eae\u0edc-\u0edf][\u0eb1\u0eb4-\u0ebc\u0ec8-\u0ece]*[\u0eb0\u0eb2\u0eb3\u0ebd]*|[\u0e80-\u0eff]"),
     "my", Pattern.compile("[\u1000-\u102a\u103f\u1050-\u1055](?:\u1039[\u1000-\u1021]|\u103a\u1039[\u1000-\u1021]|[\u102b-\u1038\u103a-\u103e\u1056-\u1059]|[\u1000-\u1021](?=\u103a|[\u1037]\u103a)){0,30}|[\u1000-\u109f]"));
-  static final Pattern RUN = Pattern.compile("[\u0f40-\u0fbc]+|[\u1780-\u17d3\u17dd]+|[\u0e00-\u0e4e]+|[\u0e80-\u0ece\u0edc-\u0edf]+|[\u1000-\u103f\u1050-\u109f]+|[\\p{L}\\p{M}\\p{N}]+");
-  static final Pattern MY_SPLIT = Pattern.compile("[\u1000-\u102a\u103f\u1050-\u1055][\u102b-\u1038\u103a-\u103e\u1056-\u1059]*|[\u1000-\u109f]");
-  static Pattern cluster(String l) { return C.getOrDefault(l, C.get("my")); }
+  static final Pattern RUN = Pattern.compile("[\u0f40-\u0fbc]+|[\u1780-\u17d3\u17dd]+|[\u0e00-\u0e4e]+|[\u0e80-\u0ece\u0edc-\u0edf]+|[\u1000-\u103f\u1050-\u109f\uaa60-\uaa7f]+|[\\p{L}\\p{M}\\p{N}]+");
+  static final Pattern MY_SPLIT = Pattern.compile("[\\p{L}&&[\u1000-\u109f\uaa60-\uaa7f]][\\p{M}&&[\u1000-\u109f\uaa60-\uaa7f]]*|[\u1000-\u109f\uaa60-\uaa7f]"), BO = Pattern.compile("[\u0f40-\u0f6c][\u0f71-\u0fbc]*|[\u0f40-\u0fbc]"), MM = Pattern.compile("[\u1000-\u109f\uaa60-\uaa7f]");
+  static Pattern cluster(String l) { return l.equals("bo") || l.equals("dz") ? BO : l.equals("shn") || l.equals("mnw") || l.equals("blk") ? MM : C.get(l); }
   static String norm(String s) { return com.ibm.icu.text.Normalizer2.getNFCInstance().normalize(s).replaceAll("[\u200b-\u200d\u2060]","").replace("\u0e4d\u0e32","\u0e33").replace("\u0ecd\u0eb2","\u0eb3").replace("\u0edc","\u0eab\u0e99").replace("\u0edd","\u0eab\u0ea1").toLowerCase(Locale.ROOT); }
   static List<String> clusters(String r, String l) { var o = new ArrayList<String>(); var m = cluster(l).matcher(r); while (m.find()) o.add(m.group()); return o; }
   static List<String> tok(String s, String l, String how) throws IOException {
@@ -27,8 +27,9 @@ public class Bench {
   static String fold(String s, String l) { s = norm(s);
     if (l.equals("km")) return tr(s.replaceAll("[\u17c9-\u17d1]", "").replace("\u17d2\u1784", "\u17d2\u1789"), "កគ", "ខឃ", "ចជ", "ឆឈ", "ដឌតទ", "ថឋឍធ", "ណន", "បព", "ផភ", "លឡ", "\u17b7\u17b8\u17b9\u17ba", "\u17bb\u17bc");
     if (l.equals("th")) return tr(s.replaceAll("[\u0e01-\u0e2e][\u0e34\u0e38]?\u0e4c", "").replaceAll("[\u0e47-\u0e4e]", ""), "กขฃคฅฆ", "ชฉฌ", "ซศษส", "ยญ", "ดฎ", "ตฏ", "นณ", "ทฐฑฒถธ", "พผภ", "ฟฝ", "รลฬ", "หฮ", "\u0e34\u0e35", "\u0e36\u0e37", "\u0e38\u0e39", "ไใ");
-    if (l.equals("lo")) return tr(s.replaceAll("[\u0e81-\u0eae]\u0ecc", "").replaceAll("[\u0ec8-\u0ecc]", ""), "ລຣ\u0ebc", "ຄຂ", "ຊສ", "ທຖ", "ພຜ", "ຟຝ", "ຫຮ", "ຍຢ", "\u0eb4\u0eb5", "\u0eb6\u0eb7", "\u0eb8\u0eb9", "ໄໃ");
-    return tr(s.replaceAll("[\u1037\u1038]", ""), "ဂဃ", "ဇဈ", "ဒဓဍဎ", "ဗဘ", "တဋ", "ထဌ", "နဏ", "လဠ", "\u102d\u102e", "\u102f\u1030", "\u102c\u102b", "\u103b\u103c"); }
+    if (l.equals("lo")) return tr(s.replaceAll("[\u0e81-\u0eae]\u0ecc", "").replaceAll("[\u0ec8-\u0ecc]", ""), "ລຣ\u0ebc", "ຄຂ", "ຊສ", "ທຖ", "ພຜ", "ຟຝ", "ຫຮ", "ຍຢ", "\u0eb4\u0eb5\u0eb6\u0eb7", "\u0eb8\u0eb9", "ໄໃ");
+    if (l.equals("bo") || l.equals("dz")) return tr(s.replaceAll("[\u0f71\u0fb7]", ""), "\u0f4a\u0f4f", "\u0f4b\u0f50", "\u0f4c\u0f51", "\u0f4e\u0f53", "\u0f65\u0f64");
+    return tr(s.replace("\u1075\u103b", "\u1078").replaceAll("[\u1014\u1019]\u103a", "\u1036").replaceAll("[\u1037\u1038\u1087-\u108d\u108f\uaa7b]", ""), "ဂဃ", "ဇဈ", "ဒဓဍဎ", "ဗဘ", "တဋ", "ထဌ", "နဏ", "လဠ", "\u102d\u102e", "\u102f\u1030", "\u102c\u102b", "\u103b\u103c", "\u1005\u1006", "\u101a\u101b", "\u1004\u105a", "\u1009\u1025", "\u101d\u1040"); }
   static int lev(String a, String b) { int[] p = new int[b.length()+1]; for (int j = 0; j < p.length; j++) p[j] = j; for (int i = 1; i <= a.length(); i++) { int d = p[0]; p[0] = i; for (int j = 1; j < p.length; j++) { int t = p[j]; p[j] = Math.min(Math.min(p[j], p[j-1]) + 1, d + (a.charAt(i-1) == b.charAt(j-1) ? 0 : 1)); d = t; } } return p[b.length()]; }
   /** what the lighter second field holds: the same pieces, or letter pieces for "pairs + N-letter backup" */
   static String back(String how) { return how.contains("+ 2") ? "2-letter pieces" : how.contains("+ 3") ? "3-letter pieces" : how; }

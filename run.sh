@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 mvn -q dependency:build-classpath -Dmdep.outputFile=cp.txt
 mkdir -p out results sources/wikidata sources/thai-real/tweets sources/thai-real/miracl; javac -cp "$(cat cp.txt)" -d out src/*.java
 get() { [ -s "$1" ] || { curl -fsSL -o "$1" "$2"; sleep 3; }; }
-for l in th lo my shn mnw blk bo dz; do
+for l in km th lo my shn mnw blk bo dz; do
   mkdir -p data/$l; for f in page redirect; do get data/$l/$f.sql.gz https://dumps.wikimedia.org/${l}wiki/latest/${l}wiki-latest-$f.sql.gz; done
   [ -f data/$l/text.txt ] || { python3 scripts/wiki_sets.py $l; cut -f2 data/$l/docs.tsv > data/$l/text.txt; cut -f2 data/$l/queries.tsv >> data/$l/text.txt; }
 done
@@ -23,4 +23,6 @@ done
 split() { [ -f $3/$1/$2.seg ] || venv/bin/python scripts/segment.py $1 $2 $3; }
 split th pythainlp data; split th budoux data; split lo laonlp data; split lo laonlp-syllable data; split my myword-syllable data
 split th pythainlp fresh/tweets; split th pythainlp fresh/wikidata; split lo laonlp fresh/wikidata; split my myword-syllable fresh/wikidata
+python3 scripts/names_sets.py km th lo my shn mnw blk bo dz
 ./bench.sh
+python3 scripts/chart.py; python3 scripts/demo_data.py

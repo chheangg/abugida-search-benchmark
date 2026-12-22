@@ -1,0 +1,7 @@
+bo | split pairs + 2-letter backup | sounds-like 1.0 | misspeltB(893) 99.4/96.4 junk 8.3
+bo | Lucene default     | sounds-like 0.0 | misspeltB(893) 99.1/95.5 junk 8.1
+bo | Lucene default     | sounds-like 0.5 | misspeltB(893) 99.3/95.6 junk 8.2
+bo | ICU words          | sounds-like 0.0 | misspeltB(893) 99.1/95.5 junk 8.1
+bo | ICU words          | sounds-like 0.5 | misspeltB(893) 99.3/95.6 junk 8.2
+bo | ICU words + 2-letter backup | sounds-like 1.0 | misspeltB(893) 99.4/96.4 junk 8.3
+bo | 2-letter pieces    | sounds-like 0.0 | misspeltB(893) 99.1/96.1 junk 8.4

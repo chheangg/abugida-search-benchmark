@@ -1,0 +1,7 @@
+lo | syllable pairs + 2-letter backup | sounds-like 1.0 | misspeltB(279) 98.9/86.7 junk 8.5 | spacing(4) 100.0/100.0 junk 6.5
+lo | Lucene default     | sounds-like 0.0 | misspeltB(279) 43.0/35.5 junk 0.8 | spacing(4) 100.0/100.0 junk 0.0
+lo | Lucene default     | sounds-like 0.5 | misspeltB(279) 62.7/58.1 junk 1.0 | spacing(4) 100.0/100.0 junk 0.0
+lo | ICU words          | sounds-like 0.0 | misspeltB(279) 77.4/61.6 junk 8.2 | spacing(4) 50.0/25.0 junk 9.0
+lo | ICU words          | sounds-like 0.5 | misspeltB(279) 86.0/70.6 junk 8.5 | spacing(4) 75.0/75.0 junk 8.8
+lo | ICU words + 2-letter backup | sounds-like 1.0 | misspeltB(279) 98.2/86.4 junk 8.5 | spacing(4) 100.0/75.0 junk 7.0
+lo | 2-letter pieces    | sounds-like 0.0 | misspeltB(279) 98.6/89.6 junk 8.5 | spacing(4) 100.0/100.0 junk 6.5

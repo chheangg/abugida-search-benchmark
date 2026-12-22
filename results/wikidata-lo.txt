@@ -3,7 +3,7 @@ lo | syllable pairs     | sounds-like 0.5 | other(1000) 92.0/84.8 junk 8.2 | spe
 lo | syllable pairs + 2-letter backup | sounds-like 1.0 | other(1000) 92.6/84.4 junk 8.8 | spelling(102) 100.0/99.0 junk 8.9
 lo | ICU words          | sounds-like 0.0 | other(1000) 91.2/86.1 junk 7.2 | spelling(102) 98.0/91.2 junk 8.1
 lo | ICU words          | sounds-like 0.5 | other(1000) 92.3/86.7 junk 8.4 | spelling(102) 98.0/94.1 junk 8.7
-lo | ICU words + 2-letter backup | sounds-like 1.0 | other(1000) 92.9/86.2 junk 8.8 | spelling(102) 100.0/98.0 junk 8.9
+lo | ICU words + 2-letter backup | sounds-like 1.0 | other(1000) 92.9/86.3 junk 8.8 | spelling(102) 100.0/98.0 junk 8.9
 lo | 2-letter pieces    | sounds-like 0.0 | other(1000) 92.2/78.6 junk 8.8 | spelling(102) 100.0/97.1 junk 8.9
 lo | 3-letter pieces    | sounds-like 0.0 | other(1000) 91.6/84.6 junk 7.7 | spelling(102) 99.0/97.1 junk 8.2
 lo | seg:laonlp         | sounds-like 0.0 | other(1000) 90.6/85.8 junk 7.2 | spelling(102) 92.2/85.3 junk 7.9

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Searching misspelled words in scripts written without spaces</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1a1a1a;--soft:#5f5f5f;--line:#d4d4d4;--mark:#dcebfb;--blue:#1b64b8}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--ink:#ececec;--soft:#a3a3a3;--line:#3a3a3a;--mark:#1c3a5c;--blue:#7db4f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Charter,"Bitstream Charter",Georgia,"Khmer MN","Noto Serif Khmer","Noto Serif Thai","Noto Serif Lao","Noto Serif Myanmar","Noto Serif Tibetan",serif}
+main{max-width:940px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:600}h2{font-size:21px;margin:44px 0 8px;font-weight:600}h3{font-size:17px;margin:0;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}.soft{color:var(--soft)}.small{font-size:15px}
+label{display:block;font-size:15px;color:var(--soft);margin-bottom:4px}
+select,input,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:44px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}.row .q{flex:1 1 280px}.q input{width:100%}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.col{border-top:2px solid var(--ink);padding-top:10px}.col.ours{border-color:var(--blue)}.col.ours h3{color:var(--blue)}
+ol{margin:10px 0 0;padding-left:28px}li{padding:3px 6px;overflow-wrap:anywhere}li.right{background:var(--mark);font-weight:600}
+.cut{font-size:15px;color:var(--soft);overflow-wrap:anywhere;margin:12px 0 0}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 14px 7px 0;white-space:nowrap}thead th{border-bottom:1px solid var(--ink);font-weight:600}tr.ours td{color:var(--blue);font-weight:600}
+@media(max-width:720px){.cols{grid-template-columns:1fr}h1{font-size:25px}main{padding-top:28px}}
+</style></head><body><main>
+<h1>Searching misspelled words in scripts written without spaces</h1>
+<p class="soft">A side-by-side comparison of three ways to index the same titles. <a href="https://github.com/chheangg/abugida-search-benchmark">Code, method and full results</a></p>
+<p>Khmer, Thai, Lao and Burmese put no spaces between words, so a search engine has to decide where to cut the text. Here three methods search the same Wikipedia titles and rank them with the same formula (BM25). Only the cutting differs.</p>
+
+<h2>1. Compare one search</h2>
+<p class="small soft">The test searches are misspellings saved by Wikipedia editors, so the right answer is known. You can also type your own.</p>
+<div class="row"><div><label for="lang">Language</label><select id="lang"></select></div><div class="q"><label for="q">Search</label><input id="q" autocomplete="off" spellcheck="false"></div><button id="next">Random test search</button></div>
+<p id="info" class="small" aria-live="polite"></p>
+<div class="cols" id="cols"></div>
+
+<h2>2. Run the whole test</h2>
+<p id="about" class="small soft"></p>
+<button id="run">Run all searches</button>
+<div class="wrap" id="table" style="margin-top:16px" aria-live="polite"></div>
+
+<h2>3. Methods</h2>
+<p><b>This project.</b> Two fields with equal weight. The first holds pairs of neighbouring syllables. The second merges letters that sound the same, drops tone marks, and holds every 2 neighbouring letters of the result.</p>
+<p><b>2-letter pieces.</b> Every 2 neighbouring letters, with nothing merged.</p>
+<p><b>Word splitter.</b> The word splitter built into your browser. Lucene uses a similar one, ICU. They are not identical: on the Khmer test Chrome finds 51%, ICU in Lucene 64%.</p>
+
+<h2>4. Limits</h2>
+<p>The letter rules were written by this project, and only the Khmer ones were checked by a native speaker. The Thai, Lao and Burmese rules were written after looking at Wikipedia redirects like the ones tested here, which may favour this project. Finding more also means showing more: many of the 10 results are unrelated. On these titles 2-letter pieces do about as well as this project. The gap is on real Thai typos, which are reported in the <a href="https://github.com/chheangg/abugida-search-benchmark">repository</a>.</p>
+
+<h2>References</h2>
+<p class="small">Buoy, R., Taing, N., Chenda, S. (2021). <a href="https://arxiv.org/abs/2112.08918">Khmer Word Search: Challenges, Solutions, and Semantic-Aware Search</a>.<br>
+Jones, T. (2020). <a href="https://diff.wikimedia.org/2020/06/02/permuting-khmer-restructuring-khmer-syllables-for-search/">Permuting Khmer: restructuring Khmer syllables for search</a>.<br>
+Titles and redirects: Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Built with Claude Code.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+const {Index, METHODS} = Abugida, $ = id => document.getElementById(id), el = (t, x, c) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; if (c) e.className = c; return e; };
+const LANGS = {km:'Khmer',th:'Thai',lo:'Lao',my:'Burmese',shn:'Shan',mnw:'Mon',blk:"Pa'O",bo:'Tibetan',dz:'Dzongkha'};
+const canSplit = 'Segmenter' in Intl, use = Object.keys(METHODS).filter(m => m !== 'words' || canSplit);
+let lang, data, index = {}, answer = -1, typing, wanted;
+for (const l in LANGS) $('lang').append(new Option(LANGS[l], l));
+const load = l => globalThis.DATA?.[l] ? Promise.resolve() : new Promise((ok, no) => { const s = el('script'); s.src = `data/${l}.js`; s.onload = ok; s.onerror = no; document.head.append(s); });
+const get = m => index[m] ??= new Index(data.docs, lang, m);
+async function pick(l) { wanted = l; $('info').textContent = 'Loading titles…'; $('run').disabled = $('next').disabled = true;
+  try { await load(l); } catch { if (wanted === l) $('info').textContent = 'The titles did not load. Check your connection and pick the language again.'; return; }
+  if (wanted !== l) return; lang = l; data = DATA[l]; index = {}; $('table').replaceChildren(); $('run').disabled = $('next').disabled = false; $('q').lang = l;
+  $('about').textContent = `Every ${LANGS[l]} test search, ${data.tests.length} in total, over ${data.docs.length.toLocaleString('en')} titles` + (data.docs.length < data.all ? `, a sample of ${data.all.toLocaleString('en')}. With fewer titles the search is easier, so scores here are higher than in the repository.` : '.');
+  test(0); }
+function test(i) { const [q, a] = data.tests[i]; $('q').value = q; answer = a; show(); }
+function show() { const q = $('q').value.trim(); $('cols').replaceChildren(); $('info').replaceChildren(); if (!data) return;
+  if (!q) { $('info').textContent = 'Type a word, or take a test search.'; return; }
+  if (answer >= 0) { const s = el('span', data.docs[answer]); s.lang = lang; $('info').append('Right answer: ', s); } else $('info').textContent = 'Your own search: the right answer is not known, so nothing is marked.';
+  for (const m of use) { const r = get(m).search(q), c = el('section', undefined, 'col ' + m), at = r.indexOf(answer); c.append(el('h3', METHODS[m].name));
+    if (answer >= 0) c.append(el('div', at < 0 ? 'Not in the first 10' : `Right answer at #${at + 1}`, 'small'));
+    if (r.length) { const o = el('ol'); o.lang = lang; r.forEach(d => { const li = el('li', data.docs[d], d === answer ? 'right' : ''); if (d === answer) li.append(' ✓'); o.append(li); }); c.append(o); } else c.append(el('p', 'No results.', 'small soft'));
+    const t = METHODS[m].fields.map(f => f(q, lang).join(' · ')).join('  |  '), p = el('p', undefined, 'cut'), s = el('span', t || 'nothing'); s.lang = lang; p.append('Search cut into: ', s); c.append(p); $('cols').append(c); } }
+const wilson = (k, n) => { const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return `${(100 * p).toFixed(1)}% (${(100 * (c - h)).toFixed(0)} to ${(100 * (c + h)).toFixed(0)})`; };
+async function runAll() { const l = lang, d = data, rows = []; $('run').disabled = true; $('table').textContent = 'Running…';
+  for (const m of use) { await new Promise(r => setTimeout(r, 20)); if (l !== lang) return; let f = 0, o = 0; const x = get(m); for (const [q, a] of d.tests) { const r = x.search(q); f += r.includes(a); o += r[0] === a; } rows.push([m, f, o]); }
+  const t = el('table'), h = el('thead'), b = el('tbody'), hr = el('tr'); for (const x of ['Method', 'In the first 10 (recall@10)', 'At #1']) { const c = el('th', x); c.scope = 'col'; hr.append(c); } h.append(hr);
+  for (const [m, f, o] of rows) { const r = el('tr', undefined, m); r.append(el('td', METHODS[m].name), el('td', wilson(f, d.tests.length)), el('td', wilson(o, d.tests.length))); b.append(r); }
+  t.append(h, b); $('table').replaceChildren(t, el('p', `n = ${d.tests.length}. In brackets: 95% interval (Wilson).`, 'small soft')); $('run').disabled = false; }
+$('lang').onchange = e => pick(e.target.value); $('next').onclick = () => test(Math.floor(Math.random() * data.tests.length)); $('run').onclick = runAll;
+$('q').oninput = () => { answer = -1; clearTimeout(typing); typing = setTimeout(show, 150); };
+pick('km');
+</script></body></html>

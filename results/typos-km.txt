@@ -1,0 +1,10 @@
+km | syllable pairs + 2-letter backup | sounds-like 1.0 | typo(447) 82.8/49.7 junk 6.3
+km | syllable pairs     | sounds-like 0.0 | typo(447) 47.0/31.5 junk 3.4
+km | syllable pairs     | sounds-like 0.5 | typo(447) 66.4/41.2 junk 3.9
+km | 3-letter pieces    | sounds-like 0.0 | typo(447) 70.5/41.8 junk 6.2
+km | Lucene default     | sounds-like 0.0 | typo(447) 0.0/0.0 junk 0.0
+km | Lucene default     | sounds-like 0.5 | typo(447) 27.5/23.3 junk 0.0
+km | ICU words          | sounds-like 0.0 | typo(447) 11.0/8.7 junk 5.1
+km | ICU words          | sounds-like 0.5 | typo(447) 42.1/22.1 junk 6.3
+km | ICU words + 2-letter backup | sounds-like 1.0 | typo(447) 81.4/44.3 junk 6.7
+km | 2-letter pieces    | sounds-like 0.0 | typo(447) 81.4/48.1 junk 6.9

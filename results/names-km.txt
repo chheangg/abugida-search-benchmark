@@ -1,0 +1,7 @@
+km | syllable pairs + 2-letter backup | sounds-like 1.0 | misspeltB(306) 98.0/82.4 junk 8.3
+km | Lucene default     | sounds-like 0.0 | misspeltB(306) 16.7/8.2 junk 1.5
+km | Lucene default     | sounds-like 0.5 | misspeltB(306) 40.5/32.0 junk 1.7
+km | ICU words          | sounds-like 0.0 | misspeltB(306) 63.7/37.3 junk 8.1
+km | ICU words          | sounds-like 0.5 | misspeltB(306) 87.3/54.6 junk 8.6
+km | ICU words + 2-letter backup | sounds-like 1.0 | misspeltB(306) 98.0/79.4 junk 8.4
+km | 2-letter pieces    | sounds-like 0.0 | misspeltB(306) 97.7/83.7 junk 8.4

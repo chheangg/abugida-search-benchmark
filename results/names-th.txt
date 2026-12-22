@@ -1,0 +1,7 @@
+th | syllable pairs + 2-letter backup | sounds-like 1.0 | misspeltB(290) 95.2/81.7 junk 8.4
+th | Lucene default     | sounds-like 0.0 | misspeltB(290) 35.9/20.3 junk 2.9
+th | Lucene default     | sounds-like 0.5 | misspeltB(290) 56.2/44.5 junk 3.5
+th | ICU words          | sounds-like 0.0 | misspeltB(290) 76.2/57.6 junk 8.7
+th | ICU words          | sounds-like 0.5 | misspeltB(290) 86.2/70.7 junk 8.6
+th | ICU words + 2-letter backup | sounds-like 1.0 | misspeltB(290) 95.2/82.8 junk 8.4
+th | 2-letter pieces    | sounds-like 0.0 | misspeltB(290) 95.5/83.4 junk 8.5

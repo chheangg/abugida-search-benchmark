@@ -1,9 +1,9 @@
 my | split pairs        | sounds-like 0.0 | other(1000) 80.5/63.4 junk 7.6 | spelling(1500) 98.2/95.9 junk 7.5
-my | split pairs        | sounds-like 0.5 | other(1000) 80.6/63.3 junk 7.8 | spelling(1500) 98.6/96.2 junk 7.7
-my | split pairs + 2-letter backup | sounds-like 1.0 | other(1000) 82.2/62.8 junk 8.7 | spelling(1500) 99.5/97.5 junk 8.4
+my | split pairs        | sounds-like 0.5 | other(1000) 80.5/63.7 junk 7.7 | spelling(1500) 98.9/96.9 junk 7.6
+my | split pairs + 2-letter backup | sounds-like 1.0 | other(1000) 82.0/63.4 junk 8.7 | spelling(1500) 99.5/98.1 junk 8.4
 my | ICU words          | sounds-like 0.0 | other(1000) 79.0/66.1 junk 7.6 | spelling(1500) 94.5/80.7 junk 8.4
-my | ICU words          | sounds-like 0.5 | other(1000) 80.9/66.4 junk 8.2 | spelling(1500) 97.3/85.4 junk 8.5
-my | ICU words + 2-letter backup | sounds-like 1.0 | other(1000) 82.7/65.7 junk 8.7 | spelling(1500) 99.5/93.9 junk 8.4
-my | 2-letter pieces    | sounds-like 0.0 | other(1000) 78.6/59.2 junk 8.8 | spelling(1500) 99.7/91.1 junk 8.5
+my | ICU words          | sounds-like 0.5 | other(1000) 81.5/66.7 junk 8.5 | spelling(1500) 97.9/86.9 junk 8.5
+my | ICU words + 2-letter backup | sounds-like 1.0 | other(1000) 82.6/65.7 junk 8.7 | spelling(1500) 99.7/94.3 junk 8.4
+my | 2-letter pieces    | sounds-like 0.0 | other(1000) 78.6/59.2 junk 8.8 | spelling(1500) 99.7/91.1 junk 8.4
 my | 3-letter pieces    | sounds-like 0.0 | other(1000) 79.0/60.7 junk 8.5 | spelling(1500) 99.4/94.9 junk 8.4
 my | seg:myword-syllable | sounds-like 0.0 | other(1000) 81.1/60.5 junk 8.7 | spelling(1500) 98.5/85.3 junk 8.5

@@ -16,7 +16,7 @@ def score(name,res,Q,G):
 for s,l in zip(sys.argv[2::2],sys.argv[3::2]) if __name__=="__main__" else ():
     D,Q,G=load(s,l); c=f'{s}-{l}'; n=250
     if eng=='typesense':
-        for v,f in (('default',{}),('language set',{'locale':l})):
+        for v,f in (('default',{}),('language set',{'locale':l}))[:2 if len(l)==2 else 1]: # it only accepts two-letter languages
             try: call('DELETE','/collections/'+c)
             except Exception: pass
             call('POST','/collections',{'name':c,'fields':[{'name':'t','type':'string',**f}]})
@@ -28,7 +28,6 @@ for s,l in zip(sys.argv[2::2],sys.argv[3::2]) if __name__=="__main__" else ():
                 R+=[[h['document']['id'] for h in x.get('hits',[])] for x in o]
             score(f'{c} | Typesense 30.2, {v}',R,Q,G)
     else:
-        iso={'th':'tha','lo':'lao','my':'mya','km':'khm'}[l]
         def wait(t):
             while True:
                 x=json.loads(call('GET',f'/tasks/{t}'))

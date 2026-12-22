@@ -2,7 +2,7 @@
 partial = a whole title also found inside longer titles. Same method as the Khmer benchmark."""
 import gzip,re,random,sys,collections,os
 random.seed(20261221); B='data/'
-S={'shn':'\u1000-\u103f\u1050-\u108f','mnw':'\u1000-\u103f\u1050-\u108f','blk':'\u1000-\u103f\u1050-\u109f','bo':'\u0f0b\u0f40-\u0fbc','dz':'\u0f0b\u0f40-\u0fbc','th':'\u0e01-\u0e4e','lo':'\u0e81-\u0ece\u0edc-\u0edf','my':'\u1000-\u103f\u1050-\u108f'}
+S={'km':'\u1780-\u17dd','shn':'\u1000-\u103f\u1050-\u108f','mnw':'\u1000-\u103f\u1050-\u108f','blk':'\u1000-\u103f\u1050-\u109f','bo':'\u0f0b\u0f40-\u0fbc','dz':'\u0f0b\u0f40-\u0fbc','th':'\u0e01-\u0e4e','lo':'\u0e81-\u0ece\u0edc-\u0edf','my':'\u1000-\u103f\u1050-\u108f'}
 un=lambda s:re.sub(r"\\(.)",r"\1",s[1:-1]).replace("_"," ")
 def rows(p):
     for line in gzip.open(p,'rt',encoding='utf-8',errors='replace'):
