@@ -1,0 +1,5 @@
+shn | Lucene default     | sounds-like 0.0 | misspeltA(64) 59.4/7.8 junk 5.3 | misspeltB(56) 69.6/12.5 junk 5.8 | othername(478) 28.2/19.7 junk 2.1 | partial(215) 54.9/100.0 junk 0.0 | spacing(36) 0.0/0.0 junk 1.8
+shn | Lucene default     | sounds-like 0.5 | misspeltA(64) 60.9/9.4 junk 5.3 | misspeltB(56) 69.6/12.5 junk 5.8 | othername(478) 28.2/19.7 junk 2.1 | partial(215) 54.9/100.0 junk 0.0 | spacing(36) 0.0/0.0 junk 1.8
+shn | ICU words          | sounds-like 0.0 | misspeltA(64) 90.6/53.1 junk 8.3 | misspeltB(56) 94.6/62.5 junk 8.4 | othername(478) 87.2/62.6 junk 8.4 | partial(215) 91.2/93.0 junk 6.4 | spacing(36) 97.2/52.8 junk 8.9
+shn | ICU words          | sounds-like 0.5 | misspeltA(64) 93.8/54.7 junk 8.2 | misspeltB(56) 94.6/62.5 junk 8.4 | othername(478) 86.8/63.0 junk 8.4 | partial(215) 91.4/93.5 junk 6.4 | spacing(36) 100.0/52.8 junk 8.9
+shn | 2-letter pieces    | sounds-like 0.0 | misspeltA(64) 96.9/89.1 junk 8.1 | misspeltB(56) 96.4/92.9 junk 8.5 | othername(478) 89.1/72.4 junk 8.6 | partial(215) 95.7/96.3 junk 6.6 | spacing(36) 100.0/100.0 junk 8.8

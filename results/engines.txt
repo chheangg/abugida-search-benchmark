@@ -1,0 +1,15 @@
+tweets-th | Typesense 30.2, default | typo(1508) 25.9/17.9 nothing at all 10%
+tweets-th | Typesense 30.2, language set | typo(1508) 17.2/10.3 nothing at all 1%
+wikidata-lo | Typesense 30.2, default | other(1000) 63.3/62.5 nothing at all 24% | spelling(102) 69.6/69.6 nothing at all 26%
+wikidata-lo | Typesense 30.2, language set | other(1000) 47.4/44.8 nothing at all 1% | spelling(102) 78.4/76.5 nothing at all 1%
+wikidata-km | Typesense 30.2, default | other(1000) 43.2/41.3 nothing at all 34% | spelling(256) 61.7/56.2 nothing at all 24%
+wikidata-km | Typesense 30.2, language set | other(1000) 41.1/36.4 nothing at all 2% | spelling(256) 70.7/62.1 nothing at all 4%
+wikidata-my | Typesense 30.2, default | other(1000) 40.6/36.8 nothing at all 38% | spelling(1500) 13.2/12.8 nothing at all 80%
+wikidata-my | Typesense 30.2, language set | other(1000) 49.5/44.6 nothing at all 3% | spelling(1500) 17.3/15.6 nothing at all 1%
+wikidata-th | Typesense 30.2, default | other(1000) 16.0/14.0 nothing at all 57% | spelling(1500) 56.5/50.0 nothing at all 23%
+wikidata-th | Typesense 30.2, language set | other(1000) 25.3/22.0 nothing at all 0% | spelling(1500) 48.0/43.6 nothing at all 1%
+tweets-th | Meilisearch | typo(1508) 35.1/21.4 nothing at all 3%
+wikidata-lo | Meilisearch | other(1000) 40.2/39.3 nothing at all 52% | spelling(102) 82.4/81.4 nothing at all 15%
+wikidata-km | Meilisearch | other(1000) 43.1/37.2 nothing at all 8% | spelling(256) 71.9/59.4 nothing at all 8%
+wikidata-my | Meilisearch | other(1000) 35.0/31.8 nothing at all 53% | spelling(1500) 19.5/18.3 nothing at all 78%
+wikidata-th | Meilisearch | other(1000) 30.4/20.6 nothing at all 3% | spelling(1500) 62.9/49.9 nothing at all 2%

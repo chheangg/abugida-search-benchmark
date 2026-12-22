@@ -1,5 +1,8 @@
 data
+fresh/
+sources
 venv/
 out/
 cp.txt
+__pycache__/
 .DS_Store

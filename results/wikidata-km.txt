@@ -1,0 +1,8 @@
+km | syllable pairs     | sounds-like 0.0 | other(1000) 85.8/64.7 junk 7.3 | spelling(256) 96.9/87.1 junk 7.1
+km | syllable pairs     | sounds-like 0.5 | other(1000) 86.0/65.3 junk 7.7 | spelling(256) 97.7/88.7 junk 7.8
+km | syllable pairs + 2-letter backup | sounds-like 1.0 | other(1000) 85.8/68.0 junk 8.8 | spelling(256) 98.8/91.4 junk 8.9
+km | ICU words          | sounds-like 0.0 | other(1000) 81.3/71.6 junk 7.0 | spelling(256) 77.0/68.8 junk 7.3
+km | ICU words          | sounds-like 0.5 | other(1000) 84.7/73.1 junk 8.5 | spelling(256) 93.8/83.2 junk 8.6
+km | ICU words + 2-letter backup | sounds-like 1.0 | other(1000) 86.2/73.2 junk 8.8 | spelling(256) 98.4/91.0 junk 8.9
+km | 2-letter pieces    | sounds-like 0.0 | other(1000) 80.6/60.4 junk 8.8 | spelling(256) 98.8/91.4 junk 8.9
+km | 3-letter pieces    | sounds-like 0.0 | other(1000) 85.6/61.5 junk 8.6 | spelling(256) 98.0/89.5 junk 8.6

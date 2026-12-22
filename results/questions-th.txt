@@ -1,0 +1,10 @@
+th | syllable pairs     | sounds-like 0.0 | question(733) 78.7/42.7 junk 8.6
+th | syllable pairs     | sounds-like 0.5 | question(733) 79.1/42.7 junk 8.6
+th | syllable pairs + 2-letter backup | sounds-like 1.0 | question(733) 79.0/44.1 junk 8.6
+th | ICU words          | sounds-like 0.0 | question(733) 79.2/42.0 junk 8.6
+th | ICU words          | sounds-like 0.5 | question(733) 80.9/42.8 junk 8.6
+th | ICU words + 2-letter backup | sounds-like 1.0 | question(733) 79.9/45.6 junk 8.6
+th | 2-letter pieces    | sounds-like 0.0 | question(733) 74.7/43.1 junk 8.7
+th | 3-letter pieces    | sounds-like 0.0 | question(733) 77.8/41.9 junk 8.6
+th | Elasticsearch thai | sounds-like 0.0 | question(733) 77.5/41.2 junk 8.6
+th | Elasticsearch thai | sounds-like 0.5 | question(733) 79.0/42.3 junk 8.6

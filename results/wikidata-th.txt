@@ -1,0 +1,12 @@
+th | syllable pairs     | sounds-like 0.0 | other(1000) 68.1/50.1 junk 8.7 | spelling(1500) 92.6/79.3 junk 8.5
+th | syllable pairs     | sounds-like 0.5 | other(1000) 69.1/50.8 junk 8.7 | spelling(1500) 94.7/84.5 junk 8.7
+th | syllable pairs + 2-letter backup | sounds-like 1.0 | other(1000) 69.7/51.2 junk 8.8 | spelling(1500) 96.5/87.7 junk 8.7
+th | ICU words          | sounds-like 0.0 | other(1000) 58.2/40.9 junk 8.1 | spelling(1500) 79.6/62.3 junk 8.5
+th | ICU words          | sounds-like 0.5 | other(1000) 62.0/44.1 junk 8.6 | spelling(1500) 89.7/74.0 junk 8.8
+th | ICU words + 2-letter backup | sounds-like 1.0 | other(1000) 69.6/52.2 junk 8.8 | spelling(1500) 96.4/86.7 junk 8.8
+th | 2-letter pieces    | sounds-like 0.0 | other(1000) 67.0/50.0 junk 8.8 | spelling(1500) 96.7/88.3 junk 8.8
+th | 3-letter pieces    | sounds-like 0.0 | other(1000) 67.4/49.6 junk 8.8 | spelling(1500) 94.3/83.3 junk 8.8
+th | Elasticsearch thai | sounds-like 0.0 | other(1000) 62.5/46.6 junk 8.2 | spelling(1500) 70.2/52.3 junk 7.6
+th | Elasticsearch thai | sounds-like 0.5 | other(1000) 65.3/49.7 junk 8.7 | spelling(1500) 85.1/70.9 junk 8.3
+th | seg:pythainlp      | sounds-like 0.0 | other(1000) 64.7/46.1 junk 8.3 | spelling(1500) 79.9/59.7 junk 8.5
+th | seg:pythainlp + 2-letter backup | sounds-like 1.0 | other(1000) 69.4/52.9 junk 8.8 | spelling(1500) 96.3/86.6 junk 8.8

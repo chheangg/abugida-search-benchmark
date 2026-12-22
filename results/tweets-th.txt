@@ -1,0 +1,12 @@
+th | syllable pairs     | sounds-like 0.0 | typo(1508) 34.3/15.8 junk 4.5
+th | syllable pairs     | sounds-like 0.5 | typo(1508) 57.2/31.0 junk 4.4
+th | syllable pairs + 2-letter backup | sounds-like 1.0 | typo(1508) 65.4/34.7 junk 5.1
+th | ICU words          | sounds-like 0.0 | typo(1508) 16.7/7.7 junk 5.0
+th | ICU words          | sounds-like 0.5 | typo(1508) 44.1/19.6 junk 5.2
+th | ICU words + 2-letter backup | sounds-like 1.0 | typo(1508) 64.1/28.4 junk 5.3
+th | 2-letter pieces    | sounds-like 0.0 | typo(1508) 54.0/28.4 junk 6.9
+th | 3-letter pieces    | sounds-like 0.0 | typo(1508) 46.3/23.5 junk 5.7
+th | Elasticsearch thai | sounds-like 0.0 | typo(1508) 10.5/4.8 junk 4.4
+th | Elasticsearch thai | sounds-like 0.5 | typo(1508) 40.4/20.4 junk 4.9
+th | seg:pythainlp      | sounds-like 0.0 | typo(1508) 7.2/7.2 junk 0.6
+th | seg:pythainlp + 2-letter backup | sounds-like 1.0 | typo(1508) 67.8/26.1 junk 5.0

@@ -1,6 +1,6 @@
 """segment.py lang tool: splits every title and search with one tool -> data/<lang>/<tool>.seg (tab between pieces, same order as text.txt)"""
 import sys,re,os
-l,tool=sys.argv[1:]; d=f'data/{l}/'; T=open(d+'text.txt',encoding='utf8').read().split('\n')[:-1]
+l,tool=sys.argv[1:3]; d=f'{sys.argv[3] if len(sys.argv)>3 else "data"}/{l}/'; T=open(d+'text.txt',encoding='utf8').read().split('\n')[:-1]
 if tool=='pythainlp':
     from pythainlp.tokenize import word_tokenize; f=lambda s:word_tokenize(s,engine='newmm',keep_whitespace=False)
 elif tool=='budoux':
