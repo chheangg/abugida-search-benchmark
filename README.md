@@ -35,8 +35,15 @@ A letter typed many times also counts once. **None of this needs a dictionary, a
 | Found / right at #1 | Khmer typos (447) | Thai typos (754) |
 |---|---|---|
 | Plain 2-letter pieces | 81 / 48 | 56 / 32 |
-| **+ the extra pieces** | **89 / 57** | **67 / 37** |
-| **+ sound rules and syllable pairs** (my method) | **92 / 58** | **72 / 42** |
+| + letters one apart only | 84 / 52 | 60 / 30 |
+| **+ first and last letter only** | **91 / 55** | **66 / 41** |
+| + all the extra pieces | 89 / 57 | 67 / 37 |
+| **+ sound rules** | **92 / 60** | **72 / 41** |
+| + syllable pairs (my method) | 92 / 58 | 72 / 42 |
+
+**The first and last letter do most of the work.** The sound rules add 4 to 5 more. Letters one apart and syllable pairs don't help with these typos. They stay because they help in long text, and syllable pairs also help when only part of a title is typed.
+
+**This is for scripts written without spaces.** In Hindi, Nepali and Telugu, which have spaces, ordinary fuzzy search does about as well on titles and much better in long text (Hindi: 70 against 47). In Khmer long text it is the other way round (30 against 68).
 
 **Where it beats plain 2-letter pieces:** misspelled words, above all short ones, typos inside long pages (46 against 40), and fewer unrelated results on Thai typos (4.5 of 10 against 6.7).
 

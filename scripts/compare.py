@@ -3,7 +3,7 @@ import sys,random,collections
 D=collections.defaultdict(dict)
 for x in open(sys.argv[1],encoding='utf8'):
     if x[:2]=='Q\t':
-        _,h,w,k,q,v,o=x.rstrip('\n').split('\t')
+        _,h,w,k,q,v,o=x.rstrip('\n').split('\t')[:7]
         if w!='0.5': D[h,k][q]=(float(v),int(o))
 for (h,k) in sorted(D):
     if h!=sys.argv[2]: continue

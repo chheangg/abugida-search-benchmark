@@ -1,0 +1,4 @@
+// Which typos sound the same as the right word (same after the sound rules)? Writes their ids to out/paper/<set>.same
+import fs from 'fs'; await import('../docs/engine.js'); const {fold} = globalThis.Abugida, rd = p => fs.readFileSync(p, 'utf8').trimEnd().split('\n').map(x => [x.slice(0, x.indexOf('\t')), x.slice(x.indexOf('\t') + 1)]);
+for (const [d, l] of [['typos', 'km'], ['typos', 'th'], ['edits', 'km'], ['edits', 'lo'], ['edits', 'my'], ['edits', 'th']]) { const p = `fresh/${d}/${l}/`; if (!fs.existsSync(p)) continue; const T = new Map(rd(p + 'docs.tsv')), G = new Map(rd(p + 'qrels.tsv')), f = s => fold(s, l).replace(/\s/g, '').replace(/([\p{L}\p{M}])\1+/gu, '$1');
+  fs.writeFileSync(`out/paper/${d}-${l}.same`, rd(p + 'queries.tsv').filter(([i, q]) => f(q) === f(T.get(G.get(i).split(' ')[0]))).map(x => x[0]).join('\n')); }
