@@ -78,6 +78,9 @@ The tables above use short searches with real misspellings, collected for this p
 - **Spelled right:** the differences between this method, 3-letter pieces, ICU and khmer-nltk are small. In Thai and Lao it is behind ICU.
 - **With typos, 3-letter pieces win or tie everywhere.** They are simpler, so use them if your searches are long. This method beats every word splitter on web pages, but not on Belebele.
 - **So the claim is narrow:** this method is for short searches, where it finds 92 of 100 real Khmer misspellings and 3-letter pieces find 70.
+- **These typos aren't realistic for Khmer.** The usual recipe drops in random letters. People here mostly mix up letters that sound alike (ដ and ត, ិ and ឹ) or leave a sign
+  out, which is what the sound rules are for, and a long question still has many correct words to match. A fairer test would put real Khmer mistakes into these same questions.
+  We don't know of one, and haven't built it.
 - khmerlang's splitter ran here with its default settings, outside Elasticsearch. It isn't made to fix typos. On the 447 real misspellings it finds 15, and 53 with fuzzy search.
 - Here the method ran on whole texts, without windows. Lao, Burmese, more scores and margins of error are in [results/standard.txt](results/standard.txt).
 
