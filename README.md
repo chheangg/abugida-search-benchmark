@@ -20,6 +20,28 @@ In Khmer, Typesense finds 35 of 100 misspelled words. With this fix inside it, i
 
 In Thai it goes from 25 to 65.
 
+## The main finding: a small upgrade to 2-letter pieces
+
+Many search engines can already cut text into 2-letter pieces. For "abcd" that is "ab", "bc", "cd". One wrong letter in the middle breaks two of the three. So we add a few more pieces that survive it:
+
+| Piece | "abcd" gives |
+|---|---|
+| Neighbours (what plain 2-letter pieces do) | ab, bc, cd |
+| **Added:** letters one apart | a_c, b_d |
+| **Added:** first and last letter | a at the start, d at the end |
+
+A letter typed many times also counts once. **None of this needs a dictionary, a trained model or any knowledge of the language.** Sound rules and syllable pairs can be added on top, for people who spell by ear.
+
+| Found / right at #1 | Khmer typos (447) | Thai typos (754) |
+|---|---|---|
+| Plain 2-letter pieces | 81 / 48 | 56 / 32 |
+| **+ the extra pieces** | **89 / 57** | **67 / 37** |
+| **+ sound rules and syllable pairs** (my method) | **92 / 58** | **72 / 42** |
+
+**Where it beats plain 2-letter pieces:** misspelled words, above all short ones, typos inside long pages (46 against 40), and fewer unrelated results on Thai typos (4.5 of 10 against 6.7).
+
+**Where it doesn't:** on long phrases and full names both find 95 or more of 100. For one-syllable searches, plain pieces are slightly better at putting an exact match first in Khmer, Thai and Lao. The index is also bigger: 83 MB against 32 MB on 55,000 Thai passages.
+
 ## How the fix works
 
 Most people who misspell a word still write it the way it sounds. So the fix ignores the differences you can't hear:
