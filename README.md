@@ -19,12 +19,13 @@ results with margins of error, and the limits.
 |---|---|---|---|---|
 | Lucene default\* | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | ICU word splitter\* | 11 / 9 | 17 / 8 | 24 / 14 | 30 / 23 |
-| ICU + fuzzy search\* (the usual typo setting) | 47 / 31 | 36 / 14 | 22 / 13 | 30 / 22 |
+| ICU + fuzzy search (a usual typo setting) | 47 / 31 | 36 / 14 | 51 / 43 | 59 / 49 |
 | 2-letter pieces | 81 / 48 | 56 / 32 | 77 / 64 | 84 / 72 |
 | 3-letter pieces | 70 / 42 | 47 / 23 | 84 / 70 | 86 / 74 |
+| Spell check first, with a list that has the word | 94 / 64 | 67 / 38 | 85 / 77 | 87 / 83 |
 | **This method** | **92 / 58** | **72 / 42** | **87 / 74** | **87 / 75** |
 
-\*In long text these search whole paragraphs. The others also use the best 32-letter window.
+\*In long text these two search whole paragraphs. The rest use the best 32-letter window, which helps every method.
 
 ## The method
 
@@ -46,10 +47,10 @@ windows, and a text counts as much as its best window.
 
 ## Where it doesn't help
 
-- **Languages with spaces.** In Hindi, Bengali, Tamil, Telugu, Nepali and Amharic, fuzzy search puts the right word first about as often or more often, and finds much more in
-  long text. That comparison is without windows.
+- **When you have a good word list.** Correcting the spelling first finds as many, and puts the right one first more often in Khmer, Lao and Shan. This method is for when you
+  don't have one.
+- **Languages with spaces.** In Hindi, Bengali, Tamil, Telugu, Nepali and Amharic, ordinary fuzzy search is as good or better.
 - **Slips of the finger.** On typos fixed by Wikipedia editors, the sound rules add nothing.
-- **Single words from a dictionary.** A simple spell check does just as well in Khmer (94 / 64).
 - **Unrelated results.** For a typo, 4 to 6 of the 10 results are unrelated. The right one is usually near the top.
 - **Long questions that are spelled right.** Every method does about the same.
 

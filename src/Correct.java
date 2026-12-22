@@ -1,0 +1,7 @@
+import java.nio.file.*; import java.util.*;
+/** Correct root lang vocabulary-root out-root: "correct the spelling first, then search". Copies a set, with every search replaced by the closest entry of another set's docs.tsv (edit distance, ties: shorter, then order).
+ *  With fresh/edits as the vocabulary, the list always contains the right spelling of the Wikipedia typos, so this is the best case for a spell checker of this kind. */
+public class Correct { public static void main(String[] a) throws Exception { String l = a[1]; Path w = Path.of(a[0], l), o = Path.of(a[3], l); Files.createDirectories(o);
+  var v = Files.readAllLines(Path.of(a[2], l, "docs.tsv")).stream().map(x -> Bench.norm(x.split("\t", 2)[1])).distinct().toArray(String[]::new); var t = Arrays.stream(v).map(x -> x.replace(" ", "")).toArray(String[]::new);
+  var out = Files.readAllLines(w.resolve("queries.tsv")).parallelStream().map(line -> { var p = line.split("\t", 2); String q = Bench.norm(p[1]).replace(" ", ""); int best = 0; long b = Long.MAX_VALUE; for (int i = 0; i < t.length; i++) { if (b != Long.MAX_VALUE && Math.abs(t[i].length() - q.length()) > (b >> 20)) continue; long s = ((long) Bench.lev(q, t[i]) << 20) | t[i].length(); if (s < b) { b = s; best = i; } } return p[0] + "\t" + v[best]; }).toList();
+  Files.write(o.resolve("queries.tsv"), out); for (String f : new String[]{"docs.tsv", "qrels.tsv"}) Files.copy(w.resolve(f), o.resolve(f), StandardCopyOption.REPLACE_EXISTING); } }

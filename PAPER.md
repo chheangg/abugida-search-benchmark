@@ -6,11 +6,11 @@
 
 Khmer, Thai, Lao, Burmese and Shan are written without spaces between words. Search software usually splits such text into words before indexing it, and one wrong
 letter can change the split. We measure how often a misspelled search still finds its target, on 1,201 misspellings from Khmer search sessions and Thai tweets, 4,423 typos
-corrected by Wikipedia editors in five languages, and up to 60,000 long passages per language. Word splitting with fuzzy matching, the usual typo setting, finds 47% of
-the Khmer and 36% of the Thai misspellings in the first 10 results. A method without a dictionary or a trained model finds 92% and 72%. It adds pairs of
-syllables, letters that sound alike, letters one apart, and the first and last letter to plain 2-letter pieces, which alone find 81% and 56%.
-Tested one at a time, the first and last letter help most with misspelled words, while letters one apart and syllable pairs help in long text. In six languages with spaces the picture reverses:
-fuzzy matching is as good or better at putting the right word first, and finds far more in long text.
+corrected by Wikipedia editors in five languages, and up to 60,000 long passages per language. Word splitting with fuzzy matching, a usual typo setting, finds 47% of
+the Khmer and 36% of the Thai misspellings in the first 10 results. Indexing plain 2-letter pieces finds 81% and 56%, and adding the first and last letter, letters one apart, sound rules and
+syllable pairs finds 92% and 72%. This needs no dictionary, but a dictionary does as well where there is one: a simple spell check finds 94% of the Khmer misspellings and puts the
+right word first more often (64% against 58%). In long text, scoring the best short window helps every method. With it, our method finds 84 to 92% in four languages and fuzzy matching 51 to 75%, while correcting
+the search first, with a word list that contains the answer, finds as many and puts the right text first more often in three of the four. In six languages with spaces, fuzzy matching is as good or better.
 
 ## 1. Introduction
 
@@ -24,7 +24,7 @@ speller that uses letters and sounds. We ask a narrower question: how far can se
 We contribute:
 
 1. a comparison of common search methods on misspelled Khmer, Thai, Lao, Burmese and Shan, in short titles and in long text;
-2. a combination of known techniques that finds more of them than any single technique we tried;
+2. a combination of known techniques that needs no word list, compared with fuzzy matching and with correcting the search first;
 3. a test of each part alone, which shows what does the work;
 4. the same test in six languages with spaces, which shows where the approach is not needed.
 
@@ -84,14 +84,17 @@ For languages without rules we use only the letter pieces, without merging sound
 | Thai typos in long text | 363 | the tweets, inside MIRACL passages | 55,156 passages |
 | English misspellings | 4,628 | AOL searches (Webis-QSpell-17) | 59,421 searches |
 
+The Khmer pairs were mined by their publisher from typing sessions in a search box: someone typed something, changed it, and ended on a dictionary word. Only pairs within two edits were kept, which suits a spell check.
 The Khmer and Thai misspellings were split in half before the rules were chosen, and these are the unseen halves. 9 of the 447 Khmer typos are in both halves.
 The Wikipedia typos were collected after the method was final: one edit changes one spot by one or two letters, the old spelling is gone from today's articles, the new one is still there, and
 the pair is not a redirect.
 
 **Compared methods.** Lucene's default analyzer; ICU word splitting; ICU with fuzzy matching using the lengths of Elasticsearch's AUTO setting (words under 3 letters exact, 3 to 5 letters one change, longer
-two); plain 2-letter and 3-letter pieces; and a spell check that compares the search with every title.
+two); plain 2-letter and 3-letter pieces; and a spell check that compares the search with every title. In long text we also correct
+first: the search is replaced by the closest entry of a list of titles and phrases that always contains the right answer, and then searched with ICU and fuzzy matching. That is the best case for a spell checker of this kind.
 
-**Measures.** Found: the share of right answers in the first 10 results. First: the right answer is at the top. Intervals are 95% bootstrap intervals over searches.
+**Measures.** Found: the share of right answers in the first 10 results. First: the right answer is at the top. Intervals are 95% bootstrap intervals over searches. Differences are computed before rounding, so they can be 1 off from
+the rounded tables.
 
 ## 5. Results
 
@@ -109,7 +112,7 @@ two); plain 2-letter and 3-letter pieces; and a spell check that compares the se
 | Full method + second look | 92 (90-95) / 64 (59-68) | 75 (72-78) / 52 (48-55) |
 
 The full method finds 44 points more than fuzzy matching in Khmer (39 to 49) and 36 in Thai (32 to 40). Against 2-letter pieces it is 10 points (7 to 14) and 16 points (13 to 20).
-In Khmer the spell check is as good.
+In Khmer the spell check is as good at finding the word and better at putting it first. The second look closes that gap, but is off by default because it hurts other searches.
 
 ### 5.2 Typos from Wikipedia
 
@@ -130,13 +133,19 @@ The full method is about 1 point ahead of 2-letter pieces.
 | 2-letter pieces, whole text | 50 / 44 | 60 / 46 | 36 / 25 | 38 / 29 |
 | 3-letter pieces, whole text | 68 / 59 | 76 / 59 | 59 / 46 | 58 / 44 |
 | Full method, whole text | 68 / 59 | 77 / 62 | 65 / 53 | 63 / 56 |
+| ICU + fuzzy, windows | 59 / 49 | 73 / 60 | 51 / 43 | 75 / 63 |
 | 2-letter pieces, windows | 84 / 73 | 89 / 74 | 77 / 64 | 75 / 61 |
 | 3-letter pieces, windows | 86 / 74 | 88 / 74 | 84 / 70 | 80 / 67 |
-| **Full method, windows** | **87 / 75** | **92 / 77** | **87 / 74** | **84 / 70** |
+| **Full method, windows** | 87 / 75 | 92 / 77 | 87 / 74 | 84 / 70 |
+| Corrected first, then fuzzy, windows | 87 / **83** | 91 / **84** | 85 / 77 | 81 / **77** |
 
-The windows do most of the work, and they carry over from Thai to four other languages unchanged. In Khmer the 1 point over 3-letter pieces could be chance (-0.3 to 2.6).
-We did not test fuzzy matching with windows.
-Thai (747 typos) was only run on whole text, where 3-letter pieces do as well as the full method (77 / 66 against 76 / 65). On the Thai tweet words in long passages, the windows raise the full method from 25 to 46, so short misspelled words in long text remain hard.
+- **Windows help every method**, fuzzy matching included. They were set up on Thai and used unchanged here.
+- **With the same windows, the full method finds more than fuzzy matching:** +28 in Khmer (25 to 31), +18 in Lao (14 to 22), +36 in Burmese (33 to 39) and +8 in Shan (3 to 14).
+- **Against 3-letter pieces the lead is small:** 1 to 4 points, and in Khmer it could be chance (-0.3 to 2.7).
+- **Correcting first is as good at finding the text and better at putting it first** in Khmer, Lao and Shan, by 7 to 8 points. It needs a list with the right word in it, and here that list always had it. Bold marks these differences.
+
+Thai (747 typos) was only run on whole text, where 3-letter pieces do as well as the full method (77 / 66 against 76 / 65). On the Thai tweet words in long passages, the windows raise
+the full method from 25 to 46, so short misspelled words in long text remain hard.
 
 ### 5.4 One part at a time
 
@@ -165,12 +174,14 @@ No single set of parts is best everywhere. The full method is the one that is ne
 |---|---|---|---|---|---|---|
 | Titles, fuzzy | 94 / **84** | 95 / 91 | 97 / **93** | 99 / **93** | 98 / **97** | 90 / 87 |
 | Titles, letter pieces only | 94 / 79 | **99** / 89 | 96 / 85 | 98 / 90 | **100** / 93 | **99** / 88 |
-| Long text, fuzzy | **70 / 60** | **67 / 64** | **64 / 63** | **70 / 67** | **71 / 72** | **70 / 68** |
-| Long text, letter pieces only | 47 / 41 | 34 / 29 | 37 / 30 | 32 / 30 | 39 / 34 | 62 / 53 |
+| Long text, fuzzy, whole text | **70 / 60** | **67 / 64** | **64 / 63** | **70 / 67** | **71 / 72** | **70 / 68** |
+| Long text, letter pieces only, whole text | 47 / 41 | 34 / 29 | 37 / 30 | 32 / 30 | 39 / 34 | 62 / 53 |
+| Long text, fuzzy, windows | **80** / 71 | 75 / **68** | 75 / **71** | 79 / **76** | 80 / **78** | **74 / 71** |
+| Long text, letter pieces only, windows | 76 / 69 | 75 / 61 | 74 / 62 | 80 / 69 | 81 / 68 | 71 / 57 |
 
-Bold marks a difference whose 95% interval leaves out zero. Fuzzy matching puts the right word first more often in four of the six languages, with no clear difference in Nepali and Amharic, and it finds far more in long text.
-The searches here are single words, while in the languages without spaces they are often whole phrases, so the two groups can't be compared point by point. Windows were not used here and might
-narrow the gap.
+Bold marks a difference whose 95% interval leaves out zero. In whole texts fuzzy matching is far ahead. With windows the two find about the same, but fuzzy matching still puts the right text first more
+often in five of the six languages. So there is no reason to replace it there. The searches here are single words, while in the languages without spaces they are often whole phrases, so this does not prove that the
+spaces themselves make the difference.
 
 On 4,628 misspelled English web searches every method does well: 100 found for letter pieces, 99 for fuzzy, 96 for the default.
 
@@ -196,12 +207,14 @@ On 4,628 misspelled English web searches every method does well: 100 found for l
 - Some Wikipedia pairs are small rewordings, not typos. All of them differ by at most two letters.
 - The sound rules for Thai, Lao and Burmese were learned from half of the Wikipedia redirects, and the choice of parts from the learning halves.
 - The index is larger. On 55,000 Thai passages it is 83 MB against 32 MB for 2-letter pieces, plus 117 MB for the windows.
-- Commercial engines ran with default settings. Google and YouTube were not part of this test.
+- Against 2-letter pieces with the same windows (32 + 50 MB) that is 2.4 times the size, and against 2-letter pieces without windows 6 times.
+- No published Khmer spellchecker was tested. Ours is plain edit distance, so a better one would probably do better.
 - The same people built the method and the tests. Nobody outside has repeated them yet.
 
 ## 8. Conclusion
 
-In these five languages, search that guesses words first loses many misspelled searches, and the usual typo setting recovers only part of them. Indexing small letter pieces recovers most of them without a dictionary.
+In these five languages, search that guesses words first loses many misspelled searches, and fuzzy matching recovers only part of them. Small letter pieces and short windows recover most of them without a dictionary.
+Where a good word list exists, correcting the search first works as well or better.
 Someone adding this to a search engine could start with 2-letter pieces plus the first and last letter, which needs no language rules, then add windows for long text. Sound rules are
 worth adding where people spell by ear.
 
@@ -214,7 +227,8 @@ The most useful next steps are searches logged from real users, a check of the r
 ```
 curl -s <history file>.xml.bz2 | bzcat | python3 scripts/edit_typos.py km   # files: dumps.wikimedia.org/other/mediawiki_content_history
 scripts/paper_runs.sh fresh/edits km                                        # every method on one set
-java -cp "out:$(cat cp.txt)" Pages fresh/editpages km all 32 1:0:0,fit0:1:2  # windows; add "plain" or "three" for 2 or 3-letter pieces
+java -cp "out:$(cat cp.txt)" Pages fresh/editpages km all 32 1:0:0,fit0:1:2  # windows; add plain, three or fuzzy for the others
+java -cp "out:$(cat cp.txt)" Correct fresh/editpages km fresh/edits fresh/corrected   # correct first; then Pages fresh/corrected km ... fuzzy
 node scripts/same_sound.mjs && python3 scripts/stats.py                     # results/paper.md
 ```
 
