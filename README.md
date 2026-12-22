@@ -54,9 +54,35 @@ windows, and a text counts as much as its best window.
 - **Languages with spaces.** In Hindi, Bengali, Tamil, Telugu, Nepali and Amharic, ordinary fuzzy search is as good or better.
 - **Slips of the finger.** On typos fixed by Wikipedia editors, the sound rules add nothing.
 - **Unrelated results.** For a typo, 4 to 6 of the 10 results are unrelated. The right one is usually near the top.
-- **Long questions that are spelled right.** Every method does about the same.
+- **Long questions.** On standard tests it is level with good word splitters or slightly behind, and plain 3-letter pieces are as good or better. See below.
 
 Only the Khmer has been checked by a native speaker. Corrections are welcome, especially for Thai, Lao, Burmese and Shan.
+
+## On standard tests
+
+The tables above use short searches with real misspellings, collected for this project. These are tests other people made, with typos added the way
+[research on English search](https://arxiv.org/abs/2306.10348) does it: one random typo per search, ten versions, averaged.
+
+| nDCG@10 (1 is perfect) | Khmer web pages | with typos | Belebele Khmer | with typos | Belebele Thai | with typos |
+|---|---|---|---|---|---|---|
+| **This method** | 0.844 | 0.743 | 0.735 | 0.717 | 0.829 | 0.816 |
+| 3-letter pieces | 0.833 | **0.779** | 0.749 | **0.744** | 0.848 | **0.841** |
+| 2-letter pieces | 0.522 | 0.455 | 0.639 | 0.631 | 0.772 | 0.763 |
+| ICU word splitter | 0.834 | 0.670 | 0.752 | 0.709 | 0.855 | 0.815 |
+| ICU + fuzzy search | 0.709 | 0.560 | 0.743 | 0.699 | 0.808 | 0.762 |
+| khmer-nltk | 0.838 | 0.667 | 0.758 | 0.722 | | |
+| Meilisearch's splitter | 0.812 | 0.632 | 0.730 | 0.678 | | |
+| [khmerlang](https://github.com/khmerlang/elasticsearch-analysis-khmerlang) | 0.809 | 0.642 | 0.639 | 0.602 | | |
+| multilingual-e5-small (neural) | 0.516 | 0.356 | 0.515 | 0.471 | | |
+
+- **Spelled right:** the differences between this method, 3-letter pieces, ICU and khmer-nltk are small. In Thai and Lao it is behind ICU.
+- **With typos, 3-letter pieces win or tie everywhere.** They are simpler, so use them if your searches are long. This method beats every word splitter on web pages, but not on Belebele.
+- **So the claim is narrow:** this method is for short searches, where it finds 92 of 100 real Khmer misspellings and 3-letter pieces find 70.
+- khmerlang's splitter ran here with its default settings, outside Elasticsearch. It isn't made to fix typos. On the 447 real misspellings it finds 15, and 53 with fuzzy search.
+- Here the method ran on whole texts, without windows. Lao, Burmese, more scores and margins of error are in [results/standard.txt](results/standard.txt).
+
+The tests are [Belebele](https://huggingface.co/datasets/facebook/belebele) (CC BY-SA 4.0; 488 passages and 900 questions per language) and
+[KSE-Web3K](https://huggingface.co/datasets/Backkh/KSE-Web3K) (CC BY-NC-ND 4.0; 3,000 pages, 293 searches, judgments only partly checked by people). Neither is stored here.
 
 ## Try it
 

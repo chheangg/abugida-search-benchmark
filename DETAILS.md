@@ -165,7 +165,7 @@ A long, correctly spelt question gives every method enough to go on. These are t
 
 ## What is standard here and what is ours
 
-- **Standard:** BM25, recall in the first 10, right at #1, paired-bootstrap intervals (`scripts/compare.py`), the MIRACL questions.
+- **Standard:** BM25, recall in the first 10, right at #1, paired-bootstrap intervals (`scripts/compare.py`), the MIRACL questions, and Belebele and KSE-Web3K with random typos, scored with trec_eval (`scripts/standard`).
 - **Ours:** turning tweet corrections, redirects and Wikidata names into searches, and `junk` in `results/` (results containing neither the search nor the right title).
 
 ## Words used here

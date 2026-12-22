@@ -1,0 +1,14 @@
+import java.nio.file.*; import java.util.*; import java.io.*;
+import org.apache.lucene.analysis.core.*; import org.apache.lucene.document.*; import org.apache.lucene.index.*; import org.apache.lucene.search.*; import org.apache.lucene.store.*;
+/** StandardBench dir lang method out: docs.tsv (id, text) and queries.tsv (id, text) in, a TREC run file with the first 100 results out. BM25 and OR for every method.
+ *  Methods: icu, icufuzzy, 2, 3, ours, seg:NAME, segfuzzy:NAME (NAME.seg holds one line per text of text.txt, pieces between tabs). */
+public class StandardBench {
+  static List<String> t(String s, String l, String m) throws IOException { return m.startsWith("icu") ? Bench.tok(s, l, "ICU words") : m.equals("2") ? Bench.tok(s, l, "2-letter pieces") : m.equals("3") ? Bench.tok(s, l, "3-letter pieces") : m.startsWith("seg") ? Bench.SEG.get(s) : Bench.tok(s, l, l.equals("my") ? "split pairs" : "syllable pairs"); }
+  public static void main(String[] a) throws Exception { Path w = Path.of(a[0]); String l = a[1], m = a[2]; boolean ours = m.equals("ours"), fz = m.contains("fuzzy");
+    if (m.startsWith("seg")) { var x = Files.readAllLines(w.resolve("text.txt")); var y = Files.readAllLines(w.resolve(m.split(":")[1] + ".seg")); if (x.size() != y.size()) throw new IllegalStateException(); for (int i = 0; i < x.size(); i++) { var o = new ArrayList<String>(); for (String z : y.get(i).split("\t")) { String n = Bench.norm(z).replaceAll("[^\\p{L}\\p{M}\\p{N}]", ""); if (!n.isEmpty()) o.add(n); } Bench.SEG.put(x.get(i), o); } }
+    IndexSearcher.setMaxClauseCount(100000); var dir = new ByteBuffersDirectory();
+    try (var iw = new IndexWriter(dir, new IndexWriterConfig(new WhitespaceAnalyzer()))) { for (String x : Files.readAllLines(w.resolve("docs.tsv"))) { var p = x.split("\t", 2); var d = new Document(); d.add(new StoredField("id", p[0])); d.add(new TextField("t", String.join(" ", t(p[1], l, m)), Field.Store.NO)); if (ours) d.add(new TextField("f", String.join(" ", Tune.letters(p[1], l, "RSE")), Field.Store.NO)); iw.addDocument(d); } }
+    try (var r = DirectoryReader.open(dir); var out = Files.newBufferedWriter(Path.of(a[3]))) { var s = new IndexSearcher(r); var sf = s.storedFields();
+      for (String x : Files.readAllLines(w.resolve("queries.tsv"))) { var p = x.split("\t", 2); var b = new BooleanQuery.Builder(); for (String k : t(p[1], l, m)) b.add(fz ? Bench.fuzzy(new Term("t", k)) : new TermQuery(new Term("t", k)), BooleanClause.Occur.SHOULD);
+        if (ours) for (String k : new LinkedHashSet<>(Tune.letters(p[1], l, "RSE"))) b.add(new TermQuery(new Term("f", k)), BooleanClause.Occur.SHOULD);
+        int n = 0; for (var h : s.search(b.build(), 100).scoreDocs) out.write(p[0] + " Q0 " + sf.document(h.doc).get("id") + " " + ++n + " " + h.score + " x\n"); } } } }
