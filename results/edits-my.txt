@@ -1,0 +1,5 @@
+my | ICU words          | sounds-like 0.0 | typo(1482) 78.0/59.4 junk 8.9
+my | ICU words          | sounds-like 0.5 | typo(1482) 87.4/74.1 junk 8.8
+my | 3-letter pieces    | sounds-like 0.0 | typo(1482) 97.6/91.0 junk 8.4
+my | Lucene default     | sounds-like 0.0 | typo(1482) 0.1/0.1 junk 0.0
+my | Lucene default     | sounds-like 0.5 | typo(1482) 28.2/28.0 junk 0.0

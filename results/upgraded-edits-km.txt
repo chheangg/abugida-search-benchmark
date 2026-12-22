@@ -1,0 +1,4 @@
+edits-km | -      share 0.00 | typo(948) 98.3/90.7 junk 8.3 of 10.0
+edits-km | RSE    share 0.00 | typo(948) 99.5/94.3 junk 8.2 of 10.0
+edits-km | N      share 0.00 | typo(948) 98.8/92.8 junk 8.3 of 10.0
+edits-km | NRSE   share 0.00 | typo(948) 99.7/94.4 junk 8.2 of 10.0

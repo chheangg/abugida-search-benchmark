@@ -1,0 +1,4 @@
+edits-my | -      share 0.00 | typo(1482) 98.0/92.2 junk 8.4 of 10.0
+edits-my | RSE    share 0.00 | typo(1482) 98.7/94.0 junk 8.3 of 10.0
+edits-my | N      share 0.00 | typo(1482) 98.0/92.5 junk 8.4 of 10.0
+edits-my | NRSE   share 0.00 | typo(1482) 98.9/94.7 junk 8.3 of 10.0

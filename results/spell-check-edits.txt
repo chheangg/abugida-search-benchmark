@@ -1,0 +1,6 @@
+edits-km | spell check plain | typo(948) 100.0/95.3, 1.8 ms per search on 8 cores
+edits-km | spell check sound | typo(948) 99.8/92.8, 1.6 ms per search on 8 cores
+edits-lo | spell check plain | typo(507) 100.0/96.8, 1.9 ms per search on 8 cores
+edits-lo | spell check sound | typo(507) 100.0/93.9, 1.7 ms per search on 8 cores
+edits-my | spell check plain | typo(1482) 99.9/97.8, 11.3 ms per search on 8 cores
+edits-my | spell check sound | typo(1482) 99.7/96.5, 5.9 ms per search on 8 cores

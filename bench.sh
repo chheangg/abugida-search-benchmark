@@ -19,3 +19,9 @@ V=-,RSE,N,NRSE
 (t fresh/questions th all $V; t data th test $V; t data my test $V) &
 (for l in km th; do s fresh/typos $l all; done; s fresh/pages th all; for l in km lo my th; do s data $l test; done) &
 wait
+# long pages with windows, and typos from Wikipedia edits
+g() { [ -d "$1/th" ] || return 0; java -Xmx2g -cp "out:$(cat cp.txt)" Pages $1 th $2 32 1:0:0,fit0:1:2 $3 2> /dev/null; }
+(g fresh/pages all; g fresh/pages all plain; g fresh/pagesright all; g fresh/pagesright all plain; g fresh/questions test; g fresh/questions test plain) > results/long-pages.txt &
+(for l in km lo my; do t fresh/edits $l all $V; s fresh/edits $l all; b fresh/edits $l "ICU words,3-letter pieces,Lucene default"; [ -d fresh/edits/$l ] && java -cp "out:$(cat cp.txt)" SpellCheck fresh/edits $l; done) > results/spell-check-edits.txt &
+wait
+node scripts/short_searches.mjs > results/short-searches.txt

@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Misspell a word in Khmer, Thai, Lao or Burmese and see which search method still finds it.">
+<meta property="og:title" content="Can search still find it if you misspell it?"><meta property="og:description" content="Khmer, Thai, Lao, Burmese and five more. Type a search and compare three methods side by side."><meta property="og:type" content="website">
 <title>Searching misspelled words in scripts written without spaces</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1a1a1a;--soft:#5f5f5f;--line:#d4d4d4;--mark:#dcebfb;--blue:#1b64b8}
@@ -31,13 +33,18 @@ th,td{text-align:left;padding:7px 14px 7px 0;white-space:nowrap}thead th{border-
 <p id="info" class="small" aria-live="polite"></p>
 <div class="cols" id="cols"></div>
 
+<h2>Did it miss your word?</h2>
+<p class="small soft">Real searches that fail are the data this project lacks most. Nothing you type here is sent anywhere unless you send it yourself.</p>
+<div class="row"><div class="q"><label for="want">What should it have found?</label><input id="want" autocomplete="off" spellcheck="false"></div><button id="send">Report on GitHub</button><button id="copy">Copy as text</button><button id="link">Copy link to this search</button></div>
+<p id="said" class="small" aria-live="polite"></p>
+
 <h2>2. Run the whole test</h2>
 <p id="about" class="small soft"></p>
 <button id="run">Run all searches</button>
 <div class="wrap" id="table" style="margin-top:16px" aria-live="polite"></div>
 
 <h2>3. Methods</h2>
-<p><b>This project.</b> Two fields with equal weight. The first holds pairs of neighbouring syllables. The second merges letters that sound the same, drops tone marks, and holds 2-letter pieces of the result: neighbours, letters one apart, and the first and last letter of each run.</p>
+<p><b>This project.</b> Two fields with equal weight. The first holds pairs of neighbouring syllables. The second merges letters that sound the same, drops tone marks, and holds 2-letter pieces of the result: neighbours, letters one apart, and the first and last letter of each run. For a search of one syllable it uses neighbours only, and shows titles that contain exactly what you typed first.</p>
 <p><b>2-letter pieces.</b> Every 2 neighbouring letters, with nothing merged.</p>
 <p><b>Word splitter.</b> The word splitter built into your browser. Lucene uses a similar one, ICU. They are not identical: on the Khmer test Chrome finds 51%, ICU in Lucene 64%.</p>
 
@@ -79,5 +86,12 @@ async function runAll() { const l = lang, d = data, rows = []; $('run').disabled
   t.append(h, b); $('table').replaceChildren(t, el('p', `n = ${d.tests.length}. In brackets: 95% interval (Wilson).`, 'small soft')); $('run').disabled = false; }
 $('lang').onchange = e => pick(e.target.value); $('next').onclick = () => test(Math.floor(Math.random() * data.tests.length)); $('run').onclick = runAll;
 $('q').oninput = () => { answer = -1; clearTimeout(typing); typing = setTimeout(show, 150); };
-pick('km');
+const report = () => `Language: ${LANGS[lang]}\nI searched: ${$('q').value.trim()}\nI wanted: ${$('want').value.trim() || '(not given)'}\n` + use.map(m => { const r = get(m).search($('q').value.trim(), 3); return `${METHODS[m].name}: ${r.map(d => data.docs[d]).join(' | ') || 'nothing'}`; }).join('\n');
+const ready = () => { if (!data || !$('q').value.trim()) { $('said').textContent = 'Type a search first.'; return false; } return true; };
+const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); $('said').textContent = ok; } catch { $('said').textContent = t; } };
+$('send').onclick = () => { if (ready()) { open('https://github.com/chheangg/abugida-search-benchmark/issues/new?title=' + encodeURIComponent(`Missed search (${LANGS[lang]})`) + '&body=' + encodeURIComponent(report()), '_blank', 'noopener'); $('said').textContent = 'GitHub opens in a new tab. The report is public once you submit it there.'; } };
+$('copy').onclick = () => { if (ready()) copy(report(), 'Copied. Paste it anywhere.'); };
+$('link').onclick = () => { if (ready()) copy(location.href.split('#')[0] + '#' + lang + '=' + encodeURIComponent($('q').value.trim()), 'Link copied.'); };
+const [hl, hq] = (() => { try { const i = location.hash.indexOf('='); return i > 0 ? [location.hash.slice(1, i), decodeURIComponent(location.hash.slice(i + 1)).slice(0, 200)] : []; } catch { return []; } })();
+if (Object.hasOwn(LANGS, hl || '')) { $('lang').value = hl; pick(hl).then(() => { if (lang === hl && hq) { $('q').value = hq; answer = -1; show(); } }); } else pick('km');
 </script></body></html>

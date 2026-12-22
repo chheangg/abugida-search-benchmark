@@ -24,7 +24,7 @@
 <text x="310" y="112" fill="#191919" font-size="16" font-weight="600" text-anchor="start">Thai</text>
 <text x="570" y="112" fill="#666666" font-size="12" font-weight="400" text-anchor="end">290 searches</text>
 <text x="310" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="start">My method</text>
-<path d="M434 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 126h95.3q4.0 0 4.0 4v6q0 4 -4.0 4h-95.3z" fill="#257de0"/>
+<path d="M434 126h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 126h95.7q4.0 0 4.0 4v6q0 4 -4.0 4h-95.7z" fill="#257de0"/>
 <text x="570" y="138" fill="#191919" font-size="13" font-weight="600" text-anchor="end">96</text>
 <text x="310" y="164" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Mine in Typesense</text>
 <path d="M434 152h100.0q4.0 0 4.0 4v6q0 4 -4.0 4h-100.0z" fill="#f1f1f1"/><path d="M434 152h65.3q4.0 0 4.0 4v6q0 4 -4.0 4h-65.3z" fill="#257de0"/>

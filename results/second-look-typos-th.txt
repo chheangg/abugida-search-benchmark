@@ -1,4 +1,4 @@
-typos-th | RSE  none      | typo(754) 72.8/42.2 junk 4.5 of 10.0
-typos-th | RSE  whole0.7  | typo(754) 76.3/52.8 junk 4.7 of 10.0
-typos-th | RSE  1:0.5:0   | typo(754) 79.6/54.5 junk 4.6 of 10.0
-   second look: 0.78 ms per search
+typos-th | RSE  none      | typo(754) 72.0/41.8 junk 4.5 of 10.0
+typos-th | RSE  whole0.7  | typo(754) 75.5/51.6 junk 4.7 of 10.0
+typos-th | RSE  1:0.5:0   | typo(754) 78.2/52.7 junk 4.6 of 10.0
+   second look: 0.44 ms per search

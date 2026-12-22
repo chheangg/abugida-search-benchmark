@@ -30,7 +30,7 @@ Most people who misspell a word still write it the way it sounds. So the fix ign
 
 It needs no trained model and no dictionary. Step 2 knows nothing about any language.
 
-**Optional second look.** For dictionaries and name search, the first 100 results can be compared with the search letter by letter. If one is nearly the whole title, it moves up. Right at #1 goes from 58 to 64 in Khmer and from 42 to 53 in Thai. It is off by default because it hurts when someone uses a completely different name: right at #1 goes from 48 to 44 in Burmese and from 43 to 41 in Khmer.
+**Optional second look.** For dictionaries and name search, the first 100 results can be compared with the search letter by letter. If one is nearly the whole title, it moves up. Right at #1 goes from 58 to 64 in Khmer and from 42 to 52 in Thai. It is off by default because it hurts when someone uses a completely different name: right at #1 goes from 48 to 44 in Burmese and from 43 to 41 in Khmer.
 
 ## What we learned about typos
 
@@ -59,7 +59,7 @@ Each search is a spelling that a Wikipedia editor saved as pointing to the right
 | Found / right at #1 | Searches | **My method** | **Mine in Typesense** | 2-letter pieces | ICU | Lucene default | Meilisearch | Typesense | Typesense, language set |
 |---|---|---|---|---|---|---|---|---|---|
 | Khmer | 306 | 98 / 85 | 78 / 64 | 98 / 84 | 64 / 37 | 17 / 8 | 54 / 38 | 49 / 42 | 41 / 34 |
-| Thai | 290 | 96 / 86 | 67 / 58 | 96 / 83 | 76 / 58 | 36 / 20 | 59 / 46 | 51 / 41 | 46 / 41 |
+| Thai | 290 | 96 / 87 | 67 / 58 | 96 / 83 | 76 / 58 | 36 / 20 | 59 / 46 | 51 / 41 | 46 / 41 |
 | Lao | 279 | 99 / 90 | 88 / 80 | 99 / 90 | 77 / 62 | 43 / 36 | 87 / 78 | 68 / 62 | 54 / 49 |
 | Burmese | 198 | 97 / 88 | 70 / 62 | 97 / 85 | 82 / 64 | 31 / 24 | 76 / 71 | 47 / 38 | 34 / 31 |
 | Shan | 56 | 98 / 96 | 89 / 88 | 96 / 93 | 95 / 63 | 70 / 13 | 43 / 43 | 23 / 21 | n/a |
@@ -76,15 +76,50 @@ Typesense only accepts two-letter language codes, so it has no language setting 
 
 | Found / right at #1 | Khmer typos (447) | Thai typos (754) | Thai typos in long pages (363) |
 |---|---|---|---|
-| **My method** | 92 / 58 | 73 / 42 | 25 / 23 |
-| **My method + second look** | 92 / 64 | 76 / 53 | 25 / 23 |
+| **My method** | 92 / 58 | 72 / 42 | 25 / 23 |
+| **My method + second look** | 92 / 64 | 76 / 52 | 25 / 23 |
 | 2-letter pieces with the same upgrade, no sound rules | 89 / 57 | 67 / 37 | 19 / 21 |
 | 2-letter pieces | 81 / 48 | 56 / 32 | 13 / 15 |
 
-- **The upgrade helps plain 2-letter pieces too**, but they stay behind: by 6 points in Thai (95% interval 3 to 9) and 3 in Khmer (0 to 6). That gap is the sound rules and the syllable pairs.
-- **Long pages are still hard.** The page has to contain the correctly spelt word. 25 of 100 is better than 13, but not good.
+- **The upgrade helps plain 2-letter pieces too**, but they stay behind: by 5 points in Thai and 3 in Khmer (0 to 6). That gap is the sound rules and the syllable pairs.
+- **Long pages are hard**, because small pieces turn up all over a long text by chance. The next section helps.
 - **Junk:** on Thai typos 4.5 of the 10 results are unrelated, against 6.7 for plain 2-letter pieces. In Khmer it is 6.2 against 6.9. On names there is no difference.
-- **Plain spell check**, comparing the search with every title by edit distance, puts the right word first for 64 of 100 Khmer and 38 of 100 Thai typos. My method alone gets 58 and 42, with the second look 64 and 53. So on Khmer dictionary words spell check is just as good. It cannot search inside longer text, and it compares with every title on every search.
+- **Plain spell check**, comparing the search with every title by edit distance, puts the right word first for 64 of 100 Khmer and 38 of 100 Thai typos. My method alone gets 58 and 42, with the second look 64 and 52. So on Khmer dictionary words spell check is just as good. It cannot search inside longer text, and it compares with every title on every search.
+
+### Long pages
+
+A page is also cut into windows of 32 letters that overlap by half, and it counts as much as its best window. This is used only when the search is at most 16 letters long, because then some window always holds all of it. Longer searches use whole pages.
+
+| Found / right at #1, Thai | Whole pages | Best window | 2-letter pieces, best window |
+|---|---|---|---|
+| Misspelled words (363) | 25 / 23 | **46 / 36** | 40 / 29 |
+| The same words spelt right (363) | 80 / 84 | **99 / 99** | 100 / 99 |
+| Real questions (366) | 78 / 45 | **78 / 46** | 74 / 42 |
+
+The window size and the rule were chosen on the learning half, where misspelled words reached 52. The windows more than double the index (83 MB, plus 117 MB). Lucene does not do this for you: the windows have to be indexed as documents of their own. It has been tried on Thai only.
+
+### Very short searches
+
+One syllable is too short to hold a typo anyone could recognise. For those, only neighbouring letters are used, and titles that contain exactly what was typed come first. The first result then contains the search 94 to 100% of the time, up from 37% in Thai and 57% in Khmer. It costs 0.8 points on the Thai typos.
+
+## New data: 2,937 typos fixed by Wikipedia editors
+
+After the rules above were final, we collected small corrections from the edit histories of the Khmer, Lao and Burmese Wikipedias: one spot changed by one or two letters, the old spelling gone from today's articles and the new one still there. Redirects are left out. The method was run once and not changed afterwards.
+
+| Found / right at #1 | Khmer (948) | Lao (507) | Burmese (1,482) |
+|---|---|---|---|
+| **My method** | 99 / 94 | 100 / 95 | 99 / 94 |
+| **My method + second look** | 99 / 96 | 100 / 96 | 99 / 97 |
+| 2-letter pieces with the same upgrade, no sound rules | 100 / 94 | 100 / 95 | 99 / 95 |
+| 2-letter pieces | 99 / 93 | 99 / 93 | 98 / 93 |
+| Plain spell check | 100 / 95 | 100 / 97 | 100 / 98 |
+| ICU | 68 / 48 | 82 / 63 | 78 / 59 |
+| Lucene default | 0 / 0 | 1 / 1 | 0 / 0 |
+
+- **The gap to normal word search is large and shows up in all three languages.**
+- **The sound rules add nothing here.** The letter pieces alone do as well. The sound rules help on the Thai tweets and the Khmer dictionary words, where people spell by ear. Wikipedia editors mostly make slips of the finger. So the part that needs no knowledge of the language does most of the work.
+- **Many of these are easy**, because the phrases are long. With 8 letters or fewer, my method finds 98 in Khmer, 99 in Lao and 90 in Burmese, against 94, 95 and 87 for plain 2-letter pieces.
+- Not every pair is a typo. Some are small rewordings that differ by one or two letters. The Burmese set covers only the newer half of its articles.
 
 ## Where it doesn't help
 
@@ -126,7 +161,7 @@ A long, correctly spelt question gives every method enough to go on. These are t
 ## Earlier work
 
 - Channa Van and Wataru Kameyama, "N-gram of orthographic syllable indexing for Khmer information retrieval system" (2014): syllable n-grams for Khmer. We know it through papers that cite it.
-- Rina Buoy, Nguonly Taing and Sovisal Chenda, [Khmer Word Search: Challenges, Solutions, and Semantic-Aware Search](https://arxiv.org/abs/2112.08918) (2021): the closest earlier work. They already match Khmer words by sound. Their spellcheckers correct the search first, one of them with a trained sound model, and they show it on example words. Here the letters are merged when the text is indexed, without a model or a word list, and measured on real typos.
+- Rina Buoy, Nguonly Taing and Sovisal Chenda, [Khmer Word Search: Challenges, Solutions, and Semantic-Aware Search](https://arxiv.org/abs/2112.08918) (2021): the closest earlier work, and the first we know of to match Khmer words by sound for search. Section 3.2 argues that a misspelled word can be far from the right one in letters but close in sound, and corrects the search with a trained sound model. Section 5 adds the corrections to the search in Elasticsearch and counts hits for example words. Section 6.1 names the subscripts ត and ដ, which look the same, as an open problem. Here the letters are merged when the text is indexed (ត and ដ included), without a model or a word list, and measured on real typos.
 - [Blind Evaluation for Thai Search Engines](https://www.researchgate.net/publication/228800022_Blind_Evaluation_for_Thai_Search_Engines): search without a dictionary beat word-based indexing.
 - Trey Jones, [Permuting Khmer](https://diff.wikimedia.org/2020/06/02/permuting-khmer-restructuring-khmer-syllables-for-search/): letter order in Khmer syllables.
 - Pakawat Nakwijit and Matthew Purver, [Misspelling Semantics in Thai](https://arxiv.org/abs/2206.09680), and [ThaiEditBench](https://aclanthology.org/2026.aacl-short.17/): what Thai misspellings look like.
@@ -139,6 +174,6 @@ A long, correctly spelt question gives every method enough to go on. These are t
 
 `./run.sh` rebuilds the data and `results/`. For the engines, start them locally and use `scripts/engines.py`. `java Fuzz` throws garbage text at the splitter.
 
-`docs/data` holds Wikipedia titles for the demo. No other data is stored here. `node scripts/check_demo.mjs` checks the demo against the Lucene results. Sources: Wikipedia titles (CC BY-SA 4.0), Wikidata (CC0), [pythainlp/thai-misspell-correction](https://huggingface.co/datasets/pythainlp/thai-misspell-correction) from VISTEC-TP-TH-2021 (CC BY-SA 3.0), MIRACL (Apache 2.0).
+`docs/data` holds Wikipedia titles for the demo. No other data is stored here. `node scripts/check_demo.mjs` checks the demo against the Lucene results. Sources: Wikipedia titles (CC BY-SA 4.0), Wikipedia edit histories (CC BY-SA 4.0, `scripts/edit_typos.py`), Wikidata (CC0), [pythainlp/thai-misspell-correction](https://huggingface.co/datasets/pythainlp/thai-misspell-correction) from VISTEC-TP-TH-2021 (CC BY-SA 3.0), MIRACL (Apache 2.0).
 
 Built with Claude Code.

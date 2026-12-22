@@ -1,0 +1,31 @@
+pages-th | my method, window 32, 1:0:0    | (363) 24.9/23.4
+pages-th | my method, window 32, fit0:1:2 | (363) 46.0/35.5
+   15 ms per search
+pages-th | 2-letter pieces, window 32, 1:0:0    | (363) 12.7/14.6
+pages-th | 2-letter pieces, window 32, fit0:1:2 | (363) 39.9/28.7
+   32 ms per search
+pagesright-th | my method, window 32, 1:0:0    | (363) 80.4/83.7
+pagesright-th | my method, window 32, fit0:1:2 | (363) 98.8/99.2
+   15 ms per search
+pagesright-th | 2-letter pieces, window 32, 1:0:0    | (363) 43.5/56.5
+pagesright-th | 2-letter pieces, window 32, fit0:1:2 | (363) 99.6/99.4
+   7 ms per search
+questions-th | my method, window 32, 1:0:0    | (366) 78.4/45.4
+questions-th | my method, window 32, fit0:1:2 | (366) 78.0/45.6
+   55 ms per search
+questions-th | 2-letter pieces, window 32, 1:0:0    | (366) 74.3/42.1
+questions-th | 2-letter pieces, window 32, fit0:1:2 | (366) 74.2/42.3
+   58 ms per search
+Learning half, used to choose the window:
+pageslearn-th | window 32, 1:0:0    | (383) 25.0/25.1
+pageslearn-th | window 32, fit0:1:1 | (383) 49.4/37.3
+pageslearn-th | window 32, fit0:1:2 | (383) 52.0/39.2
+   40 ms per search
+pageslearnright-th | window 32, 1:0:0    | (383) 78.5/88.3
+pageslearnright-th | window 32, fit0:1:1 | (383) 98.2/98.2
+pageslearnright-th | window 32, fit0:1:2 | (383) 99.0/98.7
+   36 ms per search
+questions-th | window 32, 1:0:0    | (367) 79.1/43.9
+questions-th | window 32, fit0:1:1 | (367) 79.2/43.9
+questions-th | window 32, fit0:1:2 | (367) 78.9/43.9
+   87 ms per search

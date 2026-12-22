@@ -1,0 +1,3 @@
+edits-km | RSE  none      | typo(948) 99.5/94.3 junk 8.2 of 10.0
+edits-km | RSE  whole0.7  | typo(948) 99.5/96.2 junk 8.2 of 10.0
+   second look: 2.14 ms per search

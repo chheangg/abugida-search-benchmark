@@ -1,4 +1,4 @@
-data-th | RSE  none      | misspelt(290) 95.5/86.2 junk 8.4 of 10.0 | othername(1184) 57.9/39.2 junk 8.9 of 10.0 | partial(250) 97.5/100.0 junk 5.5 of 10.0 | spacing(26) 100.0/96.2 junk 7.8 of 10.0
-data-th | RSE  whole0.7  | misspelt(290) 97.2/93.1 junk 8.4 of 10.0 | othername(1184) 57.9/39.1 junk 8.9 of 10.0 | partial(250) 97.5/100.0 junk 5.5 of 10.0 | spacing(26) 100.0/96.2 junk 7.8 of 10.0
-data-th | RSE  1:0.5:0   | misspelt(290) 97.9/93.4 junk 8.4 of 10.0 | othername(1184) 58.3/39.7 junk 8.9 of 10.0 | partial(250) 95.7/100.0 junk 5.7 of 10.0 | spacing(26) 100.0/100.0 junk 8.1 of 10.0
-   second look: 1.25 ms per search
+data-th | RSE  none      | misspelt(290) 95.9/86.6 junk 8.4 of 10.0 | othername(1184) 57.9/39.2 junk 8.9 of 10.0 | partial(250) 97.5/100.0 junk 5.5 of 10.0 | spacing(26) 100.0/96.2 junk 7.8 of 10.0
+data-th | RSE  whole0.7  | misspelt(290) 97.6/93.4 junk 8.4 of 10.0 | othername(1184) 57.9/39.1 junk 8.9 of 10.0 | partial(250) 97.5/100.0 junk 5.5 of 10.0 | spacing(26) 100.0/96.2 junk 7.8 of 10.0
+data-th | RSE  1:0.5:0   | misspelt(290) 98.3/93.8 junk 8.4 of 10.0 | othername(1184) 58.3/39.7 junk 8.9 of 10.0 | partial(250) 95.7/100.0 junk 5.7 of 10.0 | spacing(26) 100.0/100.0 junk 8.1 of 10.0
+   second look: 0.80 ms per search

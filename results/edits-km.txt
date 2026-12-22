@@ -1,0 +1,5 @@
+km | ICU words          | sounds-like 0.0 | typo(948) 67.8/47.9 junk 8.5
+km | ICU words          | sounds-like 0.5 | typo(948) 81.9/63.2 junk 8.7
+km | 3-letter pieces    | sounds-like 0.0 | typo(948) 97.8/89.6 junk 8.2
+km | Lucene default     | sounds-like 0.0 | typo(948) 0.0/0.0 junk 0.0
+km | Lucene default     | sounds-like 0.5 | typo(948) 19.1/18.4 junk 0.0

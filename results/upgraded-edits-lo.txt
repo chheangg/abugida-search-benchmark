@@ -1,0 +1,4 @@
+edits-lo | -      share 0.00 | typo(507) 98.4/91.1 junk 8.6 of 10.0
+edits-lo | RSE    share 0.00 | typo(507) 99.6/94.5 junk 8.5 of 10.0
+edits-lo | N      share 0.00 | typo(507) 98.6/92.9 junk 8.6 of 10.0
+edits-lo | NRSE   share 0.00 | typo(507) 100.0/95.3 junk 8.5 of 10.0

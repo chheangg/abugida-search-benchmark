@@ -1,0 +1,8 @@
+km | This project | 241 searches | of 10 results, same sounds 10.0, exact 9.8 | first result exact 96%
+km | 2-letter pieces | 241 searches | of 10 results, same sounds 9.2, exact 9.1 | first result exact 98%
+th | This project | 267 searches | of 10 results, same sounds 10.0, exact 9.1 | first result exact 94%
+th | 2-letter pieces | 267 searches | of 10 results, same sounds 9.8, exact 9.4 | first result exact 98%
+lo | This project | 187 searches | of 10 results, same sounds 10.0, exact 9.9 | first result exact 97%
+lo | 2-letter pieces | 187 searches | of 10 results, same sounds 9.8, exact 9.8 | first result exact 98%
+my | This project | 275 searches | of 10 results, same sounds 10.0, exact 9.9 | first result exact 100%
+my | 2-letter pieces | 275 searches | of 10 results, same sounds 9.0, exact 8.3 | first result exact 91%

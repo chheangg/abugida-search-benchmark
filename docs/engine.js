@@ -28,20 +28,24 @@ function sounds(s, l) { const o = [];
   for (const r of norm(fold(s, l).replace(/([\p{L}\p{M}])\1+/gu, '$1')).match(RUN) || []) { const a = r.charCodeAt(0), u = [...r], n = u.length; if (a < 0xe00 || a >= 0x1800) { o.push(r); continue; }
     if (n === 1) o.push(r); for (let i = 0; i + 2 <= n; i++) o.push(u[i] + u[i + 1]); for (let i = 0; i + 3 <= n; i++) o.push(u[i] + '0' + u[i + 2]); o.push('1' + u[0], u[n - 1] + '2'); }
   return o; }
+// One syllable is too short to hold a typo we could recognise: use neighbouring letters only, then show what contains the exact search first (src/Tune.java, one()).
+const one = (q, l) => { const c = norm(q).trim(), a = c.charCodeAt(0); return a >= 0xe00 && a < 0x1800 && (c.match(cluster(l)) || [])[0] === c; };
 const seg = {};
 const words = (s, l) => [...(seg[l] ??= new Intl.Segmenter(l, {granularity: 'word'})).segment(norm(s))].filter(x => x.isWordLike).map(x => x.segment);
 const METHODS = {
-  ours: {name: 'This project', fields: [(s, l) => pieces(s, l, false), sounds], once: 1},
+  ours: {name: 'This project', fields: [(s, l) => pieces(s, l, false), sounds], once: 1, short: x => x[1] !== '0' && x[0] !== '1' && x[1] !== '2'},
   letters: {name: '2-letter pieces', fields: [(s, l) => pieces(s, l, true)]},
   words: {name: 'Word splitter', fields: [words]} };
 class Index {
-  constructor(docs, lang, method) { this.lang = lang; this.n = docs.length;
+  constructor(docs, lang, method) { this.docs = docs; this.short = METHODS[method].short; this.lang = lang; this.n = docs.length;
     this.fields = METHODS[method].fields.map(cut => { const post = new Map(), len = []; let sum = 0, used = 0;
       docs.forEach((d, i) => { const tf = new Map(), t = cut(d, lang); len.push(t.length); sum += t.length; used += t.length > 0; for (const x of t) tf.set(x, (tf.get(x) || 0) + 1); for (const [x, c] of tf) { if (!post.has(x)) post.set(x, []); post.get(x).push(i, c); } });
       return {cut, once: METHODS[method].once === METHODS[method].fields.indexOf(cut), post, len, avg: sum / used, used}; }); }
-  search(q, k = 10) { const score = new Map();
-    for (const f of this.fields) for (const t of f.once ? new Set(f.cut(q, this.lang)) : f.cut(q, this.lang)) { const p = f.post.get(t); if (!p) continue; const df = p.length / 2, idf = Math.log(1 + (f.used - df + .5) / (df + .5));
+  search(q, k = 10) { const score = new Map(), tiny = this.short && one(q, this.lang);
+    for (const f of this.fields) for (const t of f.once ? new Set(f.cut(q, this.lang)) : f.cut(q, this.lang)) { if (tiny && f.once && !this.short(t)) continue; const p = f.post.get(t); if (!p) continue; const df = p.length / 2, idf = Math.log(1 + (f.used - df + .5) / (df + .5));
       for (let i = 0; i < p.length; i += 2) score.set(p[i], (score.get(p[i]) || 0) + idf * p[i + 1] / (p[i + 1] + 1.2 * (.25 + .75 * f.len[p[i]] / f.avg))); }
-    return [...score].sort((a, b) => Math.abs(b[1] - a[1]) > 1e-6 ? b[1] - a[1] : a[0] - b[0]).slice(0, k).map(x => x[0]); } }
+    const r = [...score].sort((a, b) => Math.abs(b[1] - a[1]) > 1e-6 ? b[1] - a[1] : a[0] - b[0]).slice(0, tiny ? 1000 : k).map(x => x[0]);
+    if (tiny) { const e = norm(q).trim(), has = r.map(i => norm(this.docs[i]).includes(e)); return [...r.filter((_, i) => has[i]), ...r.filter((_, i) => !has[i])].slice(0, k); }
+    return r; } }
 globalThis.Abugida = {Index, METHODS, pieces, fold, words, norm};
 })();
